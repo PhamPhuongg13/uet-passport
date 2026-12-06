@@ -1,21 +1,20 @@
 # QA report — UET Passport
 
-Ngày kiểm tra: 06/12/2026.
-
-## Bằng chứng
+Ngày kiểm tra: 06/12/2026. Bản production được kiểm tra: `8c52ccfc6d52261542b9eddbae1dbefd0b4f06e8` tại https://uet-passport.vercel.app/.
 
 | Kiểm tra | Kết quả | Bằng chứng |
 |---|---|---|
-| Danh mục 20 mã duy nhất; 8 nhóm có số cơ hội bằng nhau | PASS | `npm test`: 6/6 tests pass |
-| Nhánh theo nhóm, 10 câu, hòa điểm và chưa rõ sở thích | PASS (unit) | `tests/quiz.test.mjs` |
-| Cả 20 ngành có thể vào top 3 với lựa chọn phù hợp | PASS (unit) | Test duyệt toàn bộ danh mục |
-| Typecheck riêng dữ liệu và scoring engine | PASS | TypeScript 5.9.3 trực tiếp, không có lỗi |
-| Logo gốc | PASS | PNG gốc SHA-256 `64732733b8db092e1169743516c1bb626c49490a80042d65e75886952a082f0a` khớp Drive; dải bốn logo đúng thứ tự trong production. |
-| Vercel production build | PASS | Dashboard Vercel báo `This deployment is ready` từ commit `60d218c` của nhánh `main`, URL `https://uet-passport.vercel.app/`. |
-| Browser desktop: landing, chọn đáp án, quay lại đổi, progress 0–90%, câu rẽ nhánh, kết quả ba ngành | PASS | Kiểm tra trực tiếp trên production Chrome. |
-| Browser desktop: tìm CN17, lọc nhóm Sự sống | PASS | Tìm kiếm ra 1 ngành; bộ lọc ra 2 ngành. |
-| Chia sẻ kết quả | FIXED, chờ xác minh production mới | Browser chặn Clipboard API; bản đầu chưa đặt URL lên thanh địa chỉ. Code đã sửa để URL chia sẻ luôn hiện trên thanh địa chỉ trước khi dùng Web Share/clipboard. |
-| Full `npm run typecheck`, `npm run build` trên máy local | BLOCKED | Sandbox local không cài được npm dependencies; `tsc` và `next` không có. Vercel đã build thành công từ source này trước bản sửa chia sẻ. |
-| Responsive mobile, font tiếng Việt ở màn hình nhỏ | CHƯA KIỂM TRA | Cần kiểm tra trên thiết bị/viewport mobile trước demo. |
+| 21 ngành đào tạo, gồm 20 mã tuyển sinh 2026 và An toàn thông tin | PASS | `npm test`: 6/6; trang khám phá hiển thị 21 và gắn nhãn rõ ngành chưa có mã 2026. |
+| Nhóm sở thích cân bằng, nhánh 10 câu, hòa điểm và chưa rõ sở thích | PASS (unit) | `tests/quiz.test.mjs`. |
+| Cả 21 ngành có thể vào top 3 với lựa chọn phù hợp | PASS (unit) | Test duyệt đủ 21 ngành; thử trực tiếp nhánh An toàn thông tin trên production. |
+| Logo gốc | PASS | Dải bốn logo đúng thứ tự và không kéo giãn trong desktop production; tệp gốc giữ nguyên. |
+| Build Vercel | PASS | Dashboard Deployments báo `This deployment is ready` cho commit `8c52ccf` ở Production. |
+| Quiz: bắt đầu, chọn, quay lại, đổi, progress, rẽ nhánh, ba gợi ý, làm lại | PASS (browser/unit) | Trực tiếp trên production: đáp án được giữ khi quay lại; đổi đáp án; tiến độ từ 0 đến 90%; nhánh Kết nối ra An toàn thông tin. Làm lại được kiểm tra qua logic khởi tạo trong code. |
+| Chi tiết ngành không làm thẻ bên cạnh giãn | PASS (browser) | Cửa sổ chi tiết dạng modal; đóng trả focus về nút mở; thẻ ở lưới vẫn có chiều cao riêng. |
+| Bộ lọc khoa/viện và tìm tên ngành | PASS (browser) | Lọc Viện Trí tuệ nhân tạo ra 2 ngành; tìm “An toàn thông tin” ra 1 ngành. |
+| Pháo giấy ở kết quả | PASS (DOM) | 26 phần tử được render; CSS chạy một lần và tắt khi `prefers-reduced-motion: reduce`. Chưa ghi video chuyển động. |
+| Chia sẻ kết quả | PARTIAL | Nút tạo URL `?result=ATTT%2CCN2%2CCN9&stamp=connected` đúng. Chrome trong phiên kiểm tra không cho tự động chia sẻ; giao diện hướng dẫn sao chép URL. |
+| Local typecheck/build | BLOCKED | Môi trường local thiếu `tsc` và `next` (`command not found`); Vercel build production Ready xác nhận pipeline triển khai. |
+| Responsive ở viewport mobile thật | CHƯA KIỂM TRA | API điều chỉnh viewport Chrome không đổi `window.innerWidth` (vẫn 1440); CSS có breakpoint 760/480px nhưng cần kiểm trên điện thoại trước demo. |
 
-Quiz không lấy dữ liệu người dùng lên server. Link chia sẻ chỉ chứa mã ba ngành và dấu mộc. Các chương trình đào tạo chi tiết phải đọc tại nguồn UET.
+Quiz không gửi dữ liệu cá nhân lên server. Link chia sẻ chứa mã nội bộ của ba kết quả và dấu mộc; `ATTT` là định danh nội bộ, không phải mã tuyển sinh UET 2026.

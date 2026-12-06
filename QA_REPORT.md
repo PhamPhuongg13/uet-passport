@@ -2,24 +2,20 @@
 
 Ngày kiểm tra: 06/12/2026.
 
-## Bằng chứng đã chạy
+## Bằng chứng
 
 | Kiểm tra | Kết quả | Bằng chứng |
 |---|---|---|
-| Danh mục 20 mã duy nhất, 8 nhóm có số cơ hội bằng nhau | PASS | `npm test`: 6/6 tests pass |
-| 10 câu và rẽ nhánh thay đổi theo nhóm dẫn đầu | PASS (unit) | `tests/quiz.test.mjs` |
-| Chưa rõ sở thích, hòa điểm, link chia sẻ không hợp lệ | PASS (unit) | `tests/quiz.test.mjs` |
-| Cả 20 ngành có thể lọt top 3 khi lựa chọn phù hợp | PASS (unit) | Test duyệt toàn bộ danh mục |
-| Typecheck riêng dữ liệu và engine | PASS | TypeScript 5.9.3 trực tiếp: `tsc --noEmit --module esnext --moduleResolution bundler --target es2022 --allowImportingTsExtensions --skipLibCheck src/data/majors.ts src/data/questions.ts src/lib/quiz.ts` |
-| Logo gốc | PASS (tính toàn vẹn file) | PNG 2700×3024; SHA-256 `64732733b8db092e1169743516c1bb626c49490a80042d65e75886952a082f0a` trùng checksum Drive. Bản dải đã xem bằng mắt, đủ 4 logo và đúng thứ tự. |
-| `npm install --offline` | BLOCKED | Registry metadata các gói scoped không có trong cache; sandbox không phân giải được `drive.google.com`/registry npm. |
-| `npm run typecheck` | BLOCKED | `tsc: command not found` vì chưa cài được dependencies. |
-| `npm run build` | BLOCKED | `next: command not found` vì chưa cài được dependencies. |
+| Danh mục 20 mã duy nhất; 8 nhóm có số cơ hội bằng nhau | PASS | `npm test`: 6/6 tests pass |
+| Nhánh theo nhóm, 10 câu, hòa điểm và chưa rõ sở thích | PASS (unit) | `tests/quiz.test.mjs` |
+| Cả 20 ngành có thể vào top 3 với lựa chọn phù hợp | PASS (unit) | Test duyệt toàn bộ danh mục |
+| Typecheck riêng dữ liệu và scoring engine | PASS | TypeScript 5.9.3 trực tiếp, không có lỗi |
+| Logo gốc | PASS | PNG gốc SHA-256 `64732733b8db092e1169743516c1bb626c49490a80042d65e75886952a082f0a` khớp Drive; dải bốn logo đúng thứ tự trong production. |
+| Vercel production build | PASS | Dashboard Vercel báo `This deployment is ready` từ commit `60d218c` của nhánh `main`, URL `https://uet-passport.vercel.app/`. |
+| Browser desktop: landing, chọn đáp án, quay lại đổi, progress 0–90%, câu rẽ nhánh, kết quả ba ngành | PASS | Kiểm tra trực tiếp trên production Chrome. |
+| Browser desktop: tìm CN17, lọc nhóm Sự sống | PASS | Tìm kiếm ra 1 ngành; bộ lọc ra 2 ngành. |
+| Chia sẻ kết quả | FIXED, chờ xác minh production mới | Browser chặn Clipboard API; bản đầu chưa đặt URL lên thanh địa chỉ. Code đã sửa để URL chia sẻ luôn hiện trên thanh địa chỉ trước khi dùng Web Share/clipboard. |
+| Full `npm run typecheck`, `npm run build` trên máy local | BLOCKED | Sandbox local không cài được npm dependencies; `tsc` và `next` không có. Vercel đã build thành công từ source này trước bản sửa chia sẻ. |
+| Responsive mobile, font tiếng Việt ở màn hình nhỏ | CHƯA KIỂM TRA | Cần kiểm tra trên thiết bị/viewport mobile trước demo. |
 
-## Chưa được xác nhận bằng trình duyệt
-
-Các luồng click bắt đầu, chọn đáp án, quay lại đổi đáp án, progress bar, kết quả, chia sẻ bằng Web Share/clipboard, làm lại, tìm kiếm/lọc, responsive desktop/mobile, font tiếng Việt và accessibility chỉ mới được triển khai trong code; **chưa được kiểm thử tương tác trên browser** vì Next.js chưa cài được tại môi trường này. Không đánh dấu PASS các mục này. Chưa có URL Vercel production hoặc quyền dự án Vercel được xác minh.
-
-## Gate còn lại trước demo
-
-Trong môi trường có kết nối npm, chạy `npm install && npm test && npm run typecheck && npm run build`; mở trang ở desktop và điện thoại, thực hiện toàn bộ luồng thủ công, kiểm tra logo và chia sẻ. Chỉ deploy production sau khi các gate đó đạt.
+Quiz không lấy dữ liệu người dùng lên server. Link chia sẻ chỉ chứa mã ba ngành và dấu mộc. Các chương trình đào tạo chi tiết phải đọc tại nguồn UET.

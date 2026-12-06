@@ -37,7 +37,7 @@ export default function Home() {
     if(restored){setResult(restored);setScreen('result');}
   },[]);
   useEffect(()=>{ if(screen!=='home') { window.scrollTo({top:0,behavior:'smooth'}); heading.current?.focus(); } },[screen,step]);
-  function start() {setAnswers({});setStep(0);setResult(null);setScreen('quiz');history.replaceState(null,'',location.pathname);}
+  function start() {setAnswers({});setStep(0);setResult(null);setNotice('');setScreen('quiz');history.replaceState(null,'',location.pathname);}
   function choose(id:string) {
     const next={...answers,[question.id]:id};
     if(step<8 && leadingGroup(next)!==leadingGroup(answers)) {
@@ -56,6 +56,7 @@ export default function Home() {
     url.searchParams.set('result',result.recommendations.map(r=>r.major.code).join(','));
     if(result.stamp) url.searchParams.set('stamp',result.stamp);
     const data={title:'UET Passport — Kết quả khám phá',text:'Khám phá các ngành học UET cùng mình!',url:url.toString()};
+    history.replaceState(null,'',url);
     try {
       if(navigator.share){await navigator.share(data);return;}
       await navigator.clipboard.writeText(data.url);setNotice('Đã sao chép liên kết kết quả.');
@@ -63,7 +64,7 @@ export default function Home() {
       if((e as Error).name!=='AbortError') setNotice('Không thể chia sẻ tự động. Hãy sao chép URL trên thanh địa chỉ.');
     }
   }
-  const go=(next:Screen)=>{setScreen(next);setNotice('');};
+  const go=(next:Screen)=>{setScreen(next);setNotice('');history.replaceState(null,'',location.pathname);};
   return <div className="site-shell">
     <header className="site-header">
       <div className="header-inner">

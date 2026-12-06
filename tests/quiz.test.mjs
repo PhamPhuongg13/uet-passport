@@ -4,9 +4,11 @@ import { COMMON_QUESTIONS, BRANCH_QUESTIONS, UNKNOWN } from '../src/data/questio
 import { MAJORS, GROUP_IDS } from '../src/data/majors.ts';
 import { groupScores, leadingGroup, questionsFor, scoreQuiz, sharedResult } from '../src/lib/quiz.ts';
 
-test('verified catalog covers exactly 20 distinct codes and each group has equal exposure',()=>{
-  assert.equal(MAJORS.length,20);
-  assert.equal(new Set(MAJORS.map(m=>m.code)).size,20);
+test('catalog has 21 training majors, 20 with 2026 admissions codes, and equal group exposure',()=>{
+  assert.equal(MAJORS.length,21);
+  assert.equal(MAJORS.filter(m=>m.admissions2026!==false).length,20);
+  assert.equal(MAJORS.find(m=>m.name==='An toàn thông tin')?.admissions2026,false);
+  assert.equal(new Set(MAJORS.map(m=>m.code)).size,21);
   for(const group of GROUP_IDS) assert.equal(COMMON_QUESTIONS.flatMap(q=>q.options).filter(o=>o.group===group).length,4);
 });
 test('branch follows leading group, has ten total questions and changes after answer update',()=>{
@@ -37,7 +39,7 @@ test('ties remain marked uncertain; scores never presented as fabricated percent
   assert.equal(result.recommendations.length,3);
   assert.equal(result.groupScores.software,result.groupScores.built);
 });
-test('every one of the 20 majors can appear in top three with corresponding choices',()=>{
+test('every one of the 21 majors can appear in top three with corresponding choices',()=>{
   for(const major of MAJORS) {
     const answers={};
     for(const q of COMMON_QUESTIONS) answers[q.id]=q.options.find(o=>o.group===major.group)?.id??UNKNOWN;

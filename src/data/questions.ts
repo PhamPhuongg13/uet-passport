@@ -43,8 +43,8 @@ const branchData:Record<GroupId,[BranchSpec,BranchSpec]> = {
     {title:'Thành quả nào hấp dẫn bạn hơn?',entries:[['Một mô hình học được từ ví dụ','CN12'],['Một phát hiện có thể giải thích bằng dữ liệu','CN20']]}
   ],
   connected:[
-    {title:'Bên trong hệ công nghệ kết nối, bạn muốn khám phá phần nào?',entries:[['Máy tính và thiết bị nhỏ tích hợp phần cứng, phần mềm','CN2'],['Mạch điện tử và tín hiệu truyền đi','CN9'],['Mạng giúp nhiều máy trao đổi dữ liệu','CN15']]},
-    {title:'Bạn muốn sửa vấn đề nào?',entries:[['Thiết bị xử lý chưa như ý','CN2'],['Tín hiệu bị nhiễu hoặc truyền kém','CN9'],['Đường truyền giữa các máy chưa ổn định','CN15']]}
+    {title:'Bên trong hệ công nghệ kết nối, bạn muốn khám phá phần nào?',entries:[['Máy tính và thiết bị nhỏ tích hợp phần cứng, phần mềm','CN2'],['Mạch điện tử và tín hiệu truyền đi','CN9'],['Mạng giúp nhiều máy trao đổi dữ liệu','CN15'],['Cách bảo vệ thông tin trong một hệ thống số','ATTT']]},
+    {title:'Bạn muốn sửa vấn đề nào?',entries:[['Thiết bị xử lý chưa như ý','CN2'],['Tín hiệu bị nhiễu hoặc truyền kém','CN9'],['Đường truyền giữa các máy chưa ổn định','CN15'],['Một ứng dụng hoặc tài khoản chưa đủ an toàn','ATTT']]}
   ],
   motion:[
     {title:'Bạn muốn làm hệ thống nào?',entries:[['Thiết bị kết hợp cơ khí, điện tử và điều khiển','CN6'],['Quy trình tự vận hành chính xác','CN11'],['Robot tương tác với môi trường','CN17']]},

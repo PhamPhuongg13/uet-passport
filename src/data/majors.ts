@@ -11,8 +11,27 @@ export const GROUPS = {
 export type GroupId = keyof typeof GROUPS;
 export const GROUP_IDS = Object.keys(GROUPS) as GroupId[];
 
+export const FACULTIES = {
+  fit: 'Khoa Công nghệ Thông tin',
+  fet: 'Khoa Điện tử – Viễn thông',
+  fepn: 'Khoa Vật lý kỹ thuật và Công nghệ Nano',
+  fema: 'Khoa Cơ học kỹ thuật và Tự động hóa',
+  fag: 'Khoa Công nghệ Nông nghiệp',
+  fae: 'Viện Công nghệ Hàng không Vũ trụ',
+  iai: 'Viện Trí tuệ nhân tạo',
+  fct: 'Khoa Công nghệ Xây dựng – Giao thông'
+} as const;
+export type FacultyId = keyof typeof FACULTIES;
+export const FACULTY_IDS = Object.keys(FACULTIES) as FacultyId[];
+export const FACULTY_BY_CODE: Record<string, FacultyId> = {
+  CN1:'fit', CN2:'fet', CN3:'fepn', CN4:'fema', CN5:'fct',
+  CN6:'fema', CN7:'fae', CN8:'fit', CN9:'fet', CN10:'fag',
+  CN11:'fema', CN12:'iai', CN13:'fepn', CN14:'fit', CN15:'fit',
+  CN17:'fet', CN18:'fct', CN19:'fepn', CN20:'iai', CN21:'fag', ATTT:'fit'
+};
+
 export type Major = {
-  code: string; name: string; group: GroupId; intro: string; focus: string; route: string;
+  code: string; name: string; group: GroupId; intro: string; focus: string; route: string; admissions2026?: false;
 };
 
 // Editorial summaries describe a field at a high level. The official UET links are
@@ -40,5 +59,7 @@ export const MAJORS: Major[] = [
   {code:'CN18',name:'Thiết kế công nghiệp và đồ họa',group:'design',intro:'Khám phá hình thức, công năng và cách truyền đạt ý tưởng bằng thiết kế.',focus:'Sản phẩm và truyền thông thị giác',route:'thiết kế đồ vật dễ dùng và dễ hiểu'},
   {code:'CN19',name:'Kỹ thuật vật liệu',group:'matter',intro:'Tìm hiểu tính chất và cách phát triển vật liệu cho ứng dụng kỹ thuật.',focus:'Vật liệu và vi điện tử',route:'chọn vật liệu phù hợp cho một thiết bị'},
   {code:'CN20',name:'Khoa học dữ liệu',group:'data',intro:'Khám phá cách xử lý và phân tích dữ liệu để tìm ra hiểu biết hữu ích.',focus:'Phân tích và kỹ thuật dữ liệu',route:'tìm quy luật từ số liệu'},
-  {code:'CN21',name:'Công nghệ sinh học',group:'life',intro:'Tìm hiểu cách ứng dụng khoa học sự sống trong giải pháp công nghệ.',focus:'Khoa học sự sống và công nghệ',route:'nghiên cứu một giải pháp từ sinh học'}
+  {code:'CN21',name:'Công nghệ sinh học',group:'life',intro:'Tìm hiểu cách ứng dụng khoa học sự sống trong giải pháp công nghệ.',focus:'Khoa học sự sống và công nghệ',route:'nghiên cứu một giải pháp từ sinh học'},
+  // Internal identifier only: UET lists this as its 21st training major, but it has no 2026 admissions code.
+  {code:'ATTT',name:'An toàn thông tin',group:'connected',intro:'Khám phá cách bảo vệ thông tin, phần mềm và hệ thống số.',focus:'An toàn phần mềm và không gian mạng',route:'giúp một hệ thống số hoạt động an toàn hơn',admissions2026:false}
 ];

@@ -1,6 +1,6 @@
 # UET Passport — UET Play
 
-Website quiz khám phá 20 ngành UET tuyển sinh 2026. **Sản phẩm demo Teamwork SGUET S15**, không phải công cụ tư vấn hay trang tuyển sinh chính thức.
+Website quiz khám phá 21 ngành đào tạo UET: 20 ngành có mã tuyển sinh 2026 và An toàn thông tin chỉ có trong danh mục đào tạo hiện hành (không có mã xét tuyển 2026). **Sản phẩm demo Teamwork SGUET S15**, không phải công cụ tư vấn hay trang tuyển sinh chính thức.
 
 ## Chạy trên máy
 
@@ -23,7 +23,7 @@ Vercel: import repository, đặt Root Directory là `uet-passport` nếu repo c
 
 ## Cấu trúc
 
-- `src/data/majors.ts`: 20 ngành, nhóm, mô tả biên tập và liên kết UET.
+- `src/data/majors.ts`: 21 ngành, khoa/viện, nhóm sở thích, mô tả biên tập và liên kết UET.
 - `src/data/questions.ts`: 8 câu chung, 2 câu rẽ nhánh theo nhóm.
 - `src/lib/quiz.ts`: tính điểm thuần hàm, xử lý hòa/không rõ, xác thực link chia sẻ.
 - `src/app/page.tsx`: bốn màn hình và trạng thái phiên làm bài.

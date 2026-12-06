@@ -19,3 +19,7 @@ Link chia sẻ chỉ chứa ba mã ngành và tên dấu mộc. Không chứa c�
 ## Giới hạn
 
 Đây là hướng khám phá dựa trên sở thích tự báo cáo trong một phiên làm quiz. Không có dữ liệu chuẩn hóa, nghiên cứu độ tin cậy hay độ chính xác dự đoán; các nhóm ngành giao thoa, và thứ tự ba ngành không chứng minh năng lực hoặc khả năng trúng tuyển. Người dùng nên xem CTĐT, thông tin tuyển sinh hiện hành và trao đổi với người tư vấn.
+
+## Bổ sung danh mục đào tạo
+
+Quiz cho phép An toàn thông tin xuất hiện ở nhóm kết nối khi người dùng chọn hướng bảo vệ hệ thống ở hai câu rẽ nhánh. Đây là ngành thứ 21 trong danh mục đào tạo UET, nhưng không có mã tuyển sinh trong bảng 2026. `ATTT` chỉ là định danh nội bộ để xử lý kết quả và liên kết chia sẻ; giao diện ghi rõ trạng thái này.

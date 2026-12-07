@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, Compass } from "lucide-react";
 import { HeroMotionBackdrop } from "@/components/HeroMotionBackdrop";
 import { PassportBookletVisual } from "@/components/PassportVisual";
+import { RainbowPixelText } from "@/components/RainbowPixelText";
+import { useMotionPause } from "@/lib/useMotionPause";
 
 interface LandingScreenProps {
   onStart: () => void;
@@ -18,35 +20,7 @@ export function LandingScreen({
   onResume,
 }: LandingScreenProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const [inView, setInView] = useState(true);
-  const [tabHidden, setTabHidden] = useState(false);
-
-  // Pause hero animations when off-screen or browser tab hidden
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || typeof window === "undefined") return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        setInView(entries[0]?.isIntersecting ?? true);
-      },
-      { threshold: 0.05 },
-    );
-    observer.observe(el);
-
-    function handleVisibility() {
-      setTabHidden(document.hidden);
-    }
-    handleVisibility();
-    document.addEventListener("visibilitychange", handleVisibility);
-
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", handleVisibility);
-    };
-  }, []);
-
-  const motionPaused = !inView || tabHidden;
+  const motionPaused = useMotionPause(sectionRef);
 
   // Desktop subtle multi-layer parallax across Hero
   useEffect(() => {
@@ -125,9 +99,45 @@ export function LandingScreen({
 
             <div className="space-y-4">
               <h1 className="text-[26px] leading-[1.38] font-extrabold text-[#0B1F3A] sm:text-4xl sm:leading-[1.3] lg:text-[44px]">
-                <span className="block">BẠN SẼ MỞ KHÓA</span>
-                <span className="mt-2 inline-block max-w-full rounded-xl border-2 border-[#0B1F3A] bg-[#CBE7FF] px-3.5 py-2 leading-[1.3] text-[#0056A3] shadow-[4px_4px_0px_#0B1F3A] sm:px-4 sm:py-2">
-                  NGÀNH HỌC NÀO?
+                <RainbowPixelText
+                  text="BẠN SẼ MỞ KHÓA"
+                  baseColor="#0B1F3A"
+                  startIndex={0}
+                  paused={motionPaused}
+                  className="block"
+                />
+                <span className="relative mt-2 inline-block max-w-full rounded-xl border-2 border-[#0B1F3A] bg-[#CBE7FF] px-3.5 py-2 leading-[1.3] text-[#0056A3] shadow-[4px_4px_0px_#0B1F3A] sm:px-4 sm:py-2">
+                  {/* Subtle retro pixel stars framing the highlight pill */}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 12 12"
+                    className={`animate-hero-star pointer-events-none absolute -top-2.5 -right-2.5 h-3.5 w-3.5 text-[#D4A742] ${
+                      motionPaused ? "hero-ambient-paused" : ""
+                    }`}
+                    fill="currentColor"
+                  >
+                    <rect x="5" y="0" width="2" height="12" />
+                    <rect x="0" y="5" width="12" height="2" />
+                    <rect x="3" y="3" width="6" height="6" opacity="0.45" />
+                  </svg>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 12 12"
+                    className={`animate-hero-star pointer-events-none absolute -bottom-2 -left-2.5 h-3 w-3 text-[#0056A3] ${
+                      motionPaused ? "hero-ambient-paused" : ""
+                    }`}
+                    style={{ "--star-delay": "1.6s" } as React.CSSProperties}
+                    fill="currentColor"
+                  >
+                    <rect x="5" y="1" width="2" height="10" />
+                    <rect x="1" y="5" width="10" height="2" />
+                  </svg>
+                  <RainbowPixelText
+                    text="NGÀNH HỌC NÀO?"
+                    baseColor="#0056A3"
+                    startIndex={14}
+                    paused={motionPaused}
+                  />
                 </span>
               </h1>
               <p className="max-w-xl text-base leading-relaxed font-medium text-[#1E293B] sm:text-lg">

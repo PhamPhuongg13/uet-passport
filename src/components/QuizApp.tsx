@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { CursorStarTrail } from "@/components/CursorStarTrail";
 import { LandingScreen } from "@/components/LandingScreen";
 import { QuizScreen } from "@/components/QuizScreen";
 import { ResultScreen } from "@/components/ResultScreen";
@@ -167,36 +168,45 @@ export function QuizApp() {
 
   if (screen === "quiz" && currentQuestion) {
     return (
-      <QuizScreen
-        question={currentQuestion}
-        currentIndex={safeIndex}
-        totalQuestions={activeQuestions.length}
-        selectedOptionId={answers[currentQuestion.id]}
-        onSelectOption={handleSelectOption}
-        onBack={handleBack}
-        onNext={handleNext}
-        onExit={handleExitToLanding}
-      />
+      <>
+        <CursorStarTrail subtle />
+        <QuizScreen
+          question={currentQuestion}
+          currentIndex={safeIndex}
+          totalQuestions={activeQuestions.length}
+          selectedOptionId={answers[currentQuestion.id]}
+          onSelectOption={handleSelectOption}
+          onBack={handleBack}
+          onNext={handleNext}
+          onExit={handleExitToLanding}
+        />
+      </>
     );
   }
 
   if (screen === "result" && result) {
     return (
-      <ResultScreen
-        result={result}
-        shareUrl={shareUrl}
-        isSharedPreview={Boolean(sharedAnswers)}
-        onRestart={handleStartFresh}
-        onBackToHome={handleExitToLanding}
-      />
+      <>
+        <CursorStarTrail />
+        <ResultScreen
+          result={result}
+          shareUrl={shareUrl}
+          isSharedPreview={Boolean(sharedAnswers)}
+          onRestart={handleStartFresh}
+          onBackToHome={handleExitToLanding}
+        />
+      </>
     );
   }
 
   return (
-    <LandingScreen
-      onStart={handleStartFresh}
-      hasInProgress={hasSavedSession}
-      onResume={handleResume}
-    />
+    <>
+      <CursorStarTrail />
+      <LandingScreen
+        onStart={handleStartFresh}
+        hasInProgress={hasSavedSession}
+        onResume={handleResume}
+      />
+    </>
   );
 }

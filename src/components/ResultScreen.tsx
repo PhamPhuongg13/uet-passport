@@ -18,7 +18,9 @@ import {
 } from "lucide-react";
 import { CLUSTER_MAP } from "@/data/clusters";
 import { FireworksCanvas } from "@/components/FireworksCanvas";
+import { HeroMotionBackdrop } from "@/components/HeroMotionBackdrop";
 import { PassportStamp, PassportStampSeal } from "@/components/PassportVisual";
+import { useMotionPause } from "@/lib/useMotionPause";
 import type { QuizResult } from "@/types/quiz";
 
 interface ResultScreenProps {
@@ -39,6 +41,7 @@ export function ResultScreen({
   const [copied, setCopied] = useState(false);
   const resultTopRef = useRef<HTMLElement | null>(null);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
+  const motionPaused = useMotionPause(resultTopRef);
   const [expandedCodes, setExpandedCodes] = useState<Record<string, boolean>>(
     () => {
       const first = result.recommendations[0]?.major.code;
@@ -106,13 +109,15 @@ export function ResultScreen({
   return (
     <section
       ref={resultTopRef}
-      className="blueprint-bg relative scroll-mt-20 py-5 sm:scroll-mt-24 sm:py-8"
+      className="blueprint-bg relative scroll-mt-20 overflow-hidden py-5 sm:scroll-mt-24 sm:py-8"
     >
+      <HeroMotionBackdrop paused={motionPaused} variant="result" />
+
       {/* Triggers exactly once per ResultScreen mount on quiz completion */}
       {!isSharedPreview && <FireworksCanvas triggerKey={1} />}
 
       {/* Standalone top-left back-to-home button */}
-      <div className="mx-auto mb-3.5 max-w-6xl px-3 sm:px-6">
+      <div className="relative z-10 mx-auto mb-3.5 max-w-6xl px-3 sm:px-6">
         <button
           type="button"
           onClick={onBackToHome}
@@ -123,7 +128,7 @@ export function ResultScreen({
         </button>
       </div>
 
-      <div className="mx-auto max-w-5xl space-y-6 px-3 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-5xl space-y-6 px-3 sm:px-6">
         {isSharedPreview && (
           <div className="neo-card flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#F4C95D] px-4 py-3 text-sm text-[#0B1F3A]">
             <span className="font-semibold">

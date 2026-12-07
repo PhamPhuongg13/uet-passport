@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, HelpCircle } from "lucide-react";
+import { HeroMotionBackdrop } from "@/components/HeroMotionBackdrop";
+import { useMotionPause } from "@/lib/useMotionPause";
 import type { QuizQuestion } from "@/types/quiz";
 
 interface QuizScreenProps {
@@ -37,6 +39,7 @@ export function QuizScreen({
   const scrollTargetRef = useRef<HTMLElement | null>(null);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const lastScrolledQuestionId = useRef<string | null>(null);
+  const motionPaused = useMotionPause(scrollTargetRef);
 
   // Scroll to the question area only after a new question renders, respecting sticky header and reduced motion
   useEffect(() => {
@@ -66,10 +69,12 @@ export function QuizScreen({
   return (
     <section
       ref={scrollTargetRef}
-      className="blueprint-bg min-h-[calc(100vh-140px)] scroll-mt-20 py-4 sm:scroll-mt-24 sm:py-6"
+      className="blueprint-bg relative min-h-[calc(100vh-140px)] scroll-mt-20 overflow-hidden py-4 sm:scroll-mt-24 sm:py-6"
     >
+      <HeroMotionBackdrop paused={motionPaused} variant="quiz" />
+
       {/* Standalone top-left back-to-home button */}
-      <div className="mx-auto mb-3 max-w-6xl px-3 sm:px-6">
+      <div className="relative z-10 mx-auto mb-3 max-w-6xl px-3 sm:px-6">
         <button
           type="button"
           onClick={onExit}
@@ -80,7 +85,7 @@ export function QuizScreen({
         </button>
       </div>
 
-      <div className="mx-auto max-w-3xl px-3 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-3xl px-3 sm:px-6">
         {/* Progress header */}
         <div className="neo-card mb-3.5 space-y-2 rounded-2xl bg-white px-4 py-3 sm:px-5 sm:py-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">

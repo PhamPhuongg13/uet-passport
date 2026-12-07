@@ -32,8 +32,8 @@ Tài liệu này tổng hợp các nguồn thông tin chính thức và phương
 
 | Mã dấu mộc | Khoa / Viện trực thuộc UET | Các ngành trực thuộc |
 | :--- | :--- | :--- |
-| `UET-FIT` | Khoa Công nghệ thông tin | `CN1`, `CN8`, `CN14`, `CN15`, `CN20` |
-| `UET-IAI` | Viện Trí tuệ nhân tạo | `CN12` |
+| `UET-FIT` | Khoa Công nghệ thông tin | `CN1`, `CN8`, `CN14`, `CN15` |
+| `UET-IAI` | Viện Trí tuệ nhân tạo | `CN12`, `CN20` |
 | `UET-FET` | Khoa Điện tử – Viễn thông | `CN2`, `CN9`, `CN17` |
 | `UET-FEMA` | Khoa Cơ học kỹ thuật và Tự động hóa | `CN4`, `CN6`, `CN11` |
 | `UET-FCTE` | Khoa Công nghệ xây dựng – Giao thông | `CN5`, `CN18` |

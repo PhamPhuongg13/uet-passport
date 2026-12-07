@@ -492,9 +492,9 @@ export const MAJORS: Major[] = [
     admissionCode: "7460108",
     name: "Khoa học dữ liệu",
     programNote: "Chương trình Khoa học và Kỹ thuật dữ liệu",
-    faculty: "Khoa Công nghệ thông tin",
-    clusterId: "fit",
-    secondaryClusterId: "iai",
+    faculty: "Viện Trí tuệ nhân tạo",
+    clusterId: "iai",
+    secondaryClusterId: "fit",
     summary:
       "Kết hợp toán học, thống kê và lập trình để phân tích lượng dữ liệu lớn, tìm ra quy luật và hỗ trợ dự đoán xu hướng.",
     whatYouStudy: [
@@ -503,7 +503,7 @@ export const MAJORS: Major[] = [
       "Ứng dụng học máy để dự báo trong tài chính, y tế, thương mại và đời sống.",
     ],
     highlights: [
-      "Cân bằng giữa nền tảng toán thống kê và kỹ năng lập trình xử lý dữ liệu thực tế.",
+      "Chương trình đào tạo chất lượng cao thuộc Viện Trí tuệ nhân tạo, cân bằng giữa toán thống kê và xử lý dữ liệu lớn.",
       "Khác với ngành Trí tuệ nhân tạo, Khoa học dữ liệu tập trung sâu hơn vào khai thác và giải mã số liệu.",
     ],
     careerPaths: [
@@ -512,7 +512,7 @@ export const MAJORS: Major[] = [
       "Chuyên viên phân tích và dự báo dữ liệu",
     ],
     officialUrl:
-      "https://tuyensinh.uet.vnu.edu.vn/category/nganh-theo-khoa/khoa-cong-nghe-thong-tin/",
+      "https://uet.vnu.edu.vn/chuong-trinh-dao-tao-khoa-hoc-va-ky-thuat-du-lieu-nganh-khoa-hoc-du-lieu-5/",
   },
   {
     code: "CN21",

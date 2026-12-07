@@ -43,6 +43,18 @@ test("covers all 20 UET 2026 majors (no CN16) and 8 UET faculties/institutes", (
     assert.ok(major.whatYouStudy.length >= 3);
     assert.ok(major.highlights.length >= 2);
   }
+  const cn20 = MAJORS.find((m) => m.code === "CN20");
+  assert.ok(cn20);
+  assert.equal(cn20.faculty, "Viện Trí tuệ nhân tạo");
+  assert.equal(cn20.programNote, "Chương trình Khoa học và Kỹ thuật dữ liệu");
+  assert.equal(
+    MAJORS.filter((m) => m.faculty === "Khoa Công nghệ thông tin").length,
+    4,
+  );
+  assert.equal(
+    MAJORS.filter((m) => m.faculty === "Viện Trí tuệ nhân tạo").length,
+    2,
+  );
 });
 
 test("returns low-confidence open explorer state when user picks mostly unsure", () => {

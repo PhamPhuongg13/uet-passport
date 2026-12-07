@@ -60,8 +60,8 @@ export function PassportVisual() {
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1 rounded-md border border-white/20 bg-white/10 px-2 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#CBE7FF]">
-            <Plane className="h-3 w-3 text-[#D4B478]" aria-hidden="true" />
+          <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-white/20 bg-white/10 px-2 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#CBE7FF]">
+            <Plane className="h-3 w-3 shrink-0 text-[#D4B478]" aria-hidden="true" />
             UET · 2026
           </span>
         </div>

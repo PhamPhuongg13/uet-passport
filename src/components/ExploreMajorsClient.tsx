@@ -117,7 +117,7 @@ export function ExploreMajorsClient() {
             <button
               type="button"
               onClick={() => setSelectedFaculty("all")}
-              className={`focus-ring inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
                 selectedFaculty === "all"
                   ? "border-[#081F3D] bg-[#081F3D] text-white"
                   : "border-[#D8E2EF] bg-[#F5F8FC] text-[#334155] hover:border-[#94B4D8]"
@@ -136,7 +136,7 @@ export function ExploreMajorsClient() {
                   key={faculty.name}
                   type="button"
                   onClick={() => setSelectedFaculty(faculty.name)}
-                  className={`focus-ring inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`focus-ring inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
                     active
                       ? "border-[#1764B0] bg-[#1764B0] text-white"
                       : "border-[#D8E2EF] bg-white text-[#334155] hover:border-[#94B4D8] hover:bg-[#F5F8FC]"

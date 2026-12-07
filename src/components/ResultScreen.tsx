@@ -127,10 +127,10 @@ export function ResultScreen({
         <button
           type="button"
           onClick={onBackToHome}
-          className="interactive-control inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#DCE5F2] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#334155] hover:border-[#1764B0]/50 hover:bg-[#1764B0]/5 hover:text-[#1764B0] sm:text-sm"
+          className="interactive-control inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[#DCE5F2] bg-white px-4 py-2 text-xs font-semibold text-[#334155] hover:border-[#1764B0]/50 hover:bg-[#1764B0]/5 hover:text-[#1764B0] sm:text-sm"
         >
           <ArrowLeft className="h-4 w-4" />
-          <span>Quay lại trang mở đầu</span>
+          <span>Về trang mở đầu</span>
         </button>
       </div>
 

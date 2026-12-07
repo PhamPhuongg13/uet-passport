@@ -1,4 +1,4 @@
-import { Compass, Globe, MapPin, Plane } from "lucide-react";
+import { Check, Compass, Globe, MapPin, Plane } from "lucide-react";
 import type { InterestCluster } from "@/types/quiz";
 
 export function PassportStampSeal({
@@ -54,15 +54,25 @@ export function PassportStamp({
     <div className="flex items-center gap-4 rounded-2xl border border-[#DCE5F2] bg-white p-4 shadow-xs">
       <PassportStampSeal variant={variant} />
       <div className="min-w-0 flex-1 space-y-1">
-        <span
-          className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-            isPrimary
-              ? "bg-[#1764B0]/10 text-[#1764B0]"
-              : "bg-[#D4B478]/20 text-[#8A6721]"
-          }`}
-        >
-          {isPrimary ? "Sở thích nổi bật" : "Sở thích khác của bạn"}
-        </span>
+        <div className="flex items-center gap-1.5">
+          {isPrimary && (
+            <span
+              aria-hidden="true"
+              className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white shadow-2xs"
+            >
+              <Check className="h-3.5 w-3.5 stroke-[2.75]" />
+            </span>
+          )}
+          <span
+            className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+              isPrimary
+                ? "bg-[#1764B0]/10 text-[#1764B0]"
+                : "bg-[#D4B478]/20 text-[#8A6721]"
+            }`}
+          >
+            {isPrimary ? "Sở thích nổi bật" : "Sở thích khác của bạn"}
+          </span>
+        </div>
         <p className="text-base leading-snug font-extrabold text-[#081F3D]">
           {cluster.name}
         </p>

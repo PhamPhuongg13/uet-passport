@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Compass } from "lucide-react";
+import { HeroMotionBackdrop } from "@/components/HeroMotionBackdrop";
 import { PassportBookletVisual } from "@/components/PassportVisual";
 
 interface LandingScreenProps {
@@ -15,9 +17,45 @@ export function LandingScreen({
   hasInProgress,
   onResume,
 }: LandingScreenProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [inView, setInView] = useState(true);
+  const [tabHidden, setTabHidden] = useState(false);
+
+  // Pause hero animations when scrolled off-screen or browser tab is hidden
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof window === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView(entries[0]?.isIntersecting ?? true);
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(el);
+
+    function handleVisibility() {
+      setTabHidden(document.hidden);
+    }
+    handleVisibility();
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, []);
+
+  const motionPaused = !inView || tabHidden;
+
   return (
-    <section className="blueprint-bg border-b-2 border-[#0B1F3A]">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
+    <section
+      ref={sectionRef}
+      className="blueprint-bg relative overflow-hidden border-b-2 border-[#0B1F3A]"
+    >
+      <HeroMotionBackdrop paused={motionPaused} />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left column */}
           <div className="min-w-0 space-y-6 lg:col-span-7">
@@ -90,7 +128,7 @@ export function LandingScreen({
 
           {/* Right column: Passport visual */}
           <div className="min-w-0 lg:col-span-5">
-            <PassportBookletVisual />
+            <PassportBookletVisual paused={motionPaused} />
           </div>
         </div>
       </div>

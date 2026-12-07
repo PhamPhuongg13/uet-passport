@@ -80,10 +80,65 @@
   animation: stamp-ink-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Preview A: Elegant Floating & Ambient Stars */
+@keyframes hero-float-gentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes hero-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.14;
+    transform: scale(0.86) rotate(0deg);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.06) rotate(12deg);
+  }
+}
+
+@keyframes hero-grid-pulse {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.085;
+  }
+}
+
+.animate-hero-float {
+  animation: hero-float-gentle 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hero-star {
+  animation: hero-star-twinkle var(--star-dur, 4.6s) ease-in-out var(--star-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-hero-grid {
+  animation: hero-grid-pulse 6.4s ease-in-out var(--grid-delay, 0s) infinite;
+}
+
+.hero-ambient-paused,
+.hero-ambient-paused * {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-passport-enter,
-  .animate-stamp-ink {
-    animation: none;
+  .animate-stamp-ink,
+  .animate-hero-float,
+  .animate-hero-star,
+  .animate-hero-grid {
+    animation: none !important;
   }
   .neo-btn {
     transition: background-color 150ms ease, color 150ms ease;

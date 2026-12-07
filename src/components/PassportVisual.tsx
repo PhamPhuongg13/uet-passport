@@ -1,5 +1,135 @@
-import { Check, Compass, Globe, MapPin, Plane } from "lucide-react";
+import { useId } from "react";
+import { Compass, Globe, MapPin, Plane } from "lucide-react";
 import type { InterestCluster } from "@/types/quiz";
+
+export function PassportStampSeal({
+  variant = "primary",
+  bottomLabel = "KHÁM PHÁ 2026",
+}: {
+  variant?: "primary" | "secondary";
+  bottomLabel?: string;
+}) {
+  const uid = useId().replace(/:/g, "");
+  const isPrimary = variant === "primary";
+  const ink = isPrimary ? "#0056A3" : "#9E2A2B";
+  const wash = isPrimary ? "rgba(0, 86, 163, 0.045)" : "rgba(158, 42, 43, 0.045)";
+  const rot = isPrimary ? "-6deg" : "5deg";
+
+  return (
+    <div
+      aria-hidden="true"
+      className="animate-stamp-ink relative h-[86px] w-[86px] shrink-0 select-none sm:h-24 sm:w-24"
+      style={{ "--stamp-rot": rot, transform: `rotate(${rot})` } as React.CSSProperties}
+    >
+      <svg viewBox="0 0 120 120" className="h-full w-full overflow-visible">
+        <defs>
+          <path
+            id={`${uid}-top`}
+            d="M 22 60 A 38 38 0 1 1 98 60"
+          />
+          <path
+            id={`${uid}-bot`}
+            d="M 20 64 A 40 40 0 0 0 100 64"
+          />
+        </defs>
+
+        {/* Subtle inked paper backdrop */}
+        <circle cx="60" cy="60" r="54" fill={wash} />
+
+        {/* Outer double notched passport seal rings */}
+        <circle
+          cx="60"
+          cy="60"
+          r="54"
+          fill="none"
+          stroke={ink}
+          strokeWidth="2.4"
+          strokeDasharray="24 2.5 14 2 28 3"
+          opacity="0.92"
+        />
+        <circle
+          cx="60"
+          cy="60"
+          r="49"
+          fill="none"
+          stroke={ink}
+          strokeWidth="1.2"
+          strokeDasharray="3 3"
+          opacity="0.82"
+        />
+
+        {/* Curved top header */}
+        <text
+          fill={ink}
+          fontSize="8.2"
+          fontWeight="800"
+          fontFamily="ui-monospace, SFMono-Regular, monospace"
+          letterSpacing="1.6"
+        >
+          <textPath
+            href={`#${uid}-top`}
+            startOffset="50%"
+            textAnchor="middle"
+          >
+            VNU • UET PLAY
+          </textPath>
+        </text>
+
+        {/* Center stamped banner */}
+        <rect
+          x="10"
+          y="46"
+          width="100"
+          height="28"
+          rx="4"
+          fill="#FFFDF7"
+          stroke={ink}
+          strokeWidth="2"
+        />
+        <rect
+          x="13"
+          y="49"
+          width="94"
+          height="22"
+          rx="2.5"
+          fill={wash}
+          stroke={ink}
+          strokeWidth="0.9"
+          strokeDasharray="2 1.5"
+        />
+        <text
+          x="60"
+          y="64"
+          textAnchor="middle"
+          fill={ink}
+          fontSize="11.2"
+          fontWeight="900"
+          fontFamily="ui-monospace, SFMono-Regular, monospace"
+          letterSpacing="0.8"
+        >
+          UET QUALIFIED
+        </text>
+
+        {/* Bottom curved date/edition */}
+        <text
+          fill={ink}
+          fontSize="7.4"
+          fontWeight="800"
+          fontFamily="ui-monospace, SFMono-Regular, monospace"
+          letterSpacing="1.1"
+        >
+          <textPath
+            href={`#${uid}-bot`}
+            startOffset="50%"
+            textAnchor="middle"
+          >
+            ★ {bottomLabel} ★
+          </textPath>
+        </text>
+      </svg>
+    </div>
+  );
+}
 
 export function PassportStamp({
   cluster,
@@ -9,18 +139,15 @@ export function PassportStamp({
   variant?: "primary" | "secondary";
 }) {
   const isPrimary = variant === "primary";
-  const badgeColor = isPrimary ? "#0056A3" : "#475569";
-  const badgeBg = isPrimary ? "#F0F7FF" : "#F8FAFC";
+  const badgeColor = isPrimary ? "#0056A3" : "#9E2A2B";
+  const badgeBg = isPrimary ? "#F0F7FF" : "#FEF2F2";
 
   return (
-    <div className="relative flex items-center gap-3.5 rounded-2xl border-2 border-[#0B1F3A] bg-[#FFFDF7] p-4 shadow-[4px_4px_0px_#0B1F3A]">
-      {/* Green circular checkmark badge */}
-      <div
-        aria-hidden="true"
-        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-[3px] border-[#16A34A] bg-[#F0FDF4] text-[#16A34A]"
-      >
-        <Check className="h-7 w-7 stroke-[3]" />
-      </div>
+    <div className="relative flex items-center gap-3.5 rounded-2xl border-2 border-[#0B1F3A] bg-[#FFFDF7] p-4 shadow-[4px_4px_0px_#0B1F3A] sm:gap-4">
+      <PassportStampSeal
+        variant={variant}
+        bottomLabel={cluster.stampCode}
+      />
 
       {/* Interest Group Summary */}
       <div className="min-w-0 flex-1 space-y-1">

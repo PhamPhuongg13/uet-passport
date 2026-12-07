@@ -4,7 +4,7 @@
 
 - **Phần 1 — 8 câu hỏi chung (`q1` đến `q8`)**: Tình huống gần gũi với học sinh THPT, không yêu cầu kiến thức lập trình hay kỹ thuật chuyên sâu, không dùng MBTI, không thiên lệch CNTT/AI. Mỗi câu có 4 phương án tình huống phủ đều 8 Khoa/Viện + 1 phương án *"Mình chưa chắc / Chưa xác định"* (`isUnsure: true`).
 - **Phần 2 — 2 câu hỏi phân nhánh (`q9`, `q10`)**: Được chọn tất định từ kết quả 8 câu chung (`q1..q8`):
-  - **Câu 9**: Phân nhánh đào sâu vào Khoa/Viện dẫn đầu #1 (ví dụ: phân biệt 5 ngành của Khoa CNTT gồm `CN1`, `CN8`, `CN14`, `CN15`, `CN20`; hoặc tách rõ 3 ngành của Khoa Điện tử – Viễn thông, Khoa Cơ học KT & Tự động hóa, Khoa Vật lý KT & Nano, v.v.).
+  - **Câu 9**: Phân nhánh đào sâu vào Khoa/Viện dẫn đầu #1 (ví dụ: phân biệt 4 ngành của Khoa CNTT gồm `CN1`, `CN8`, `CN14`, `CN15`; hoặc phân biệt 2 ngành của Viện Trí tuệ nhân tạo gồm `CN12`, `CN20`; hoặc tách rõ 3 ngành của Khoa Điện tử – Viễn thông, Khoa Cơ học KT & Tự động hóa, Khoa Vật lý KT & Nano, v.v.).
   - **Câu 10**: Phân nhánh cho Khoa/Viện đứng #2 (hoặc `general-explorer` nếu chưa có tín hiệu thứ hai rõ ràng).
 
 ---

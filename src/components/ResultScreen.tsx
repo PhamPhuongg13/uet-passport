@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { CLUSTER_MAP } from "@/data/clusters";
 import { FireworksCanvas } from "@/components/FireworksCanvas";
-import { PassportStamp } from "@/components/PassportVisual";
+import { PassportStamp, PassportStampSeal } from "@/components/PassportVisual";
 import type { QuizResult } from "@/types/quiz";
 
 interface ResultScreenProps {
@@ -167,13 +167,11 @@ export function ResultScreen({
             </div>
 
             {result.confidenceLevel === "low" ? (
-              <div className="inline-flex items-center gap-3.5 rounded-2xl border-2 border-[#0B1F3A] bg-[#FFFDF7] p-4 shadow-[4px_4px_0px_#0B1F3A]">
-                <div
-                  aria-hidden="true"
-                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-[3px] border-[#16A34A] bg-[#F0FDF4] text-[#16A34A]"
-                >
-                  <Check className="h-7 w-7 stroke-[3]" />
-                </div>
+              <div className="inline-flex items-center gap-3.5 rounded-2xl border-2 border-[#0B1F3A] bg-[#FFFDF7] p-4 shadow-[4px_4px_0px_#0B1F3A] sm:gap-4">
+                <PassportStampSeal
+                  variant="primary"
+                  bottomLabel="KHÁM PHÁ MỞ"
+                />
                 <div>
                   <p className="text-xs font-extrabold text-[#0056A3]">
                     Khám phá đa hướng

@@ -274,7 +274,7 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
     >
       <div
         ref={containerRef}
-        className="relative pt-11 pr-5 pb-6"
+        className="relative pt-11 pr-5 pb-7"
         style={
           {
             perspective: "900px",
@@ -297,42 +297,6 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
             willChange: "transform",
           }}
         >
-          {/* Floating Satellite Sticker #1 (Top-left boarding pass mini-tag) */}
-          <div
-            aria-hidden="true"
-            className="animate-hero-sticker pointer-events-none absolute -top-5 -left-1 z-20 hidden rounded-xl border-2 border-[#0B1F3A] bg-[#FFFDF7] px-2.5 py-1.5 shadow-[3px_3px_0px_#0B1F3A] sm:flex sm:items-center sm:gap-1.5"
-            style={
-              {
-                "--sticker-rot": "-8deg",
-                "--sticker-dur": "4.2s",
-                "--sticker-delay": "0.2s",
-              } as React.CSSProperties
-            }
-          >
-            <Ticket className="h-3.5 w-3.5 text-[#0056A3]" />
-            <span className="font-mono text-[10px] font-extrabold text-[#0B1F3A]">
-              BOARDING • QHI
-            </span>
-          </div>
-
-          {/* Floating Satellite Sticker #2 (Bottom-right embossed stamp tag) */}
-          <div
-            aria-hidden="true"
-            className="animate-hero-sticker pointer-events-none absolute right-0 -bottom-4 z-20 flex items-center gap-1.5 rounded-xl border-2 border-[#0B1F3A] bg-[#F4C95D] px-2.5 py-1.5 shadow-[3px_3px_0px_#0B1F3A]"
-            style={
-              {
-                "--sticker-rot": "6deg",
-                "--sticker-dur": "5.0s",
-                "--sticker-delay": "1.1s",
-              } as React.CSSProperties
-            }
-          >
-            <Plane className="h-3.5 w-3.5 text-[#0B1F3A]" />
-            <span className="font-mono text-[10px] font-extrabold text-[#0B1F3A]">
-              UET • 2026
-            </span>
-          </div>
-
           {/* Rear Layer: Inner Visa / Map Page peeking open smoothly on hover */}
           <div
             aria-hidden="true"
@@ -474,6 +438,41 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Foreground Floating Satellite Stickers (rendered last & elevated in 3D space so never covered) */}
+          <div
+            aria-hidden="true"
+            className="animate-hero-sticker pointer-events-none absolute -top-7 -left-2 z-30 hidden rounded-xl border-2 border-[#0B1F3A] bg-[#FFFDF7] px-2.5 py-1.5 shadow-[3px_3px_0px_#0B1F3A] sm:flex sm:items-center sm:gap-1.5"
+            style={
+              {
+                "--sticker-rot": "-8deg",
+                "--sticker-dur": "4.2s",
+                "--sticker-delay": "0.2s",
+              } as React.CSSProperties
+            }
+          >
+            <Ticket className="h-3.5 w-3.5 text-[#0056A3]" />
+            <span className="font-mono text-[10px] font-extrabold text-[#0B1F3A]">
+              BOARDING • QHI
+            </span>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="animate-hero-sticker pointer-events-none absolute right-1 -bottom-6 z-30 flex items-center gap-1.5 rounded-xl border-2 border-[#0B1F3A] bg-[#F4C95D] px-2.5 py-1.5 shadow-[3px_3px_0px_#0B1F3A]"
+            style={
+              {
+                "--sticker-rot": "6deg",
+                "--sticker-dur": "5.0s",
+                "--sticker-delay": "1.1s",
+              } as React.CSSProperties
+            }
+          >
+            <Plane className="h-3.5 w-3.5 text-[#0B1F3A]" />
+            <span className="font-mono text-[10px] font-extrabold text-[#0B1F3A]">
+              UET • 2026
+            </span>
           </div>
         </div>
       </div>

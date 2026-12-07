@@ -11,13 +11,13 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#DCE5F2] bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-1.5 px-2.5 py-2 sm:gap-2 sm:px-6 sm:py-2.5">
         <Link
           href="/"
           aria-label="UET Passport - Trang chủ"
-          className="ui-action flex shrink-0 items-center rounded-lg py-0.5"
+          className="ui-action flex min-h-[44px] shrink-0 items-center rounded-lg px-0.5 py-0.5"
         >
-          <div className="w-[100px] sm:w-[215px] aspect-[2700/660] overflow-hidden">
+          <div className="w-[86px] sm:w-[215px] aspect-[2700/660] overflow-hidden">
             <img
               src="/images/tvht-logo.png"
               alt="Logo chính thức: Trường Đại học Công nghệ ĐHQGHN, Đoàn Thanh niên, Hội Sinh viên, SGUET"
@@ -31,12 +31,12 @@ export function SiteHeader() {
 
         <nav
           aria-label="Điều hướng chính"
-          className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#DCE5F2] bg-[#F5F8FC] p-1 sm:gap-1.5"
+          className="flex shrink-0 items-center gap-1 rounded-full border border-[#DCE5F2] bg-[#F5F8FC] p-0.5 sm:gap-1.5 sm:p-1"
         >
           <Link
             href="/"
             aria-current={isHome ? "page" : undefined}
-            className={`ui-action inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-semibold sm:px-4 sm:text-sm ${
+            className={`ui-action inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1.5 text-[10.5px] font-semibold sm:min-h-[40px] sm:px-4 sm:text-sm ${
               isHome
                 ? "bg-[#1764B0] text-white shadow-xs hover:bg-[#081F3D]"
                 : "text-[#334155] hover:bg-white hover:text-[#1764B0]"
@@ -53,7 +53,7 @@ export function SiteHeader() {
           <Link
             href="/explore"
             aria-current={isExplore ? "page" : undefined}
-            className={`ui-action inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-semibold sm:px-4 sm:text-sm ${
+            className={`ui-action inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1.5 text-[10.5px] font-semibold sm:min-h-[40px] sm:px-4 sm:text-sm ${
               isExplore
                 ? "bg-[#1764B0] text-white shadow-xs hover:bg-[#081F3D]"
                 : "text-[#334155] hover:bg-white hover:text-[#1764B0]"

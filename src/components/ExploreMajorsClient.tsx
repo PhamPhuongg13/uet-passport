@@ -126,7 +126,7 @@ export function ExploreMajorsClient() {
                 type="button"
                 aria-pressed={selectedFaculty === "all"}
                 onClick={() => setSelectedFaculty("all")}
-                className={`ui-action min-h-[40px] cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold ${
+                className={`ui-action min-h-[44px] cursor-pointer rounded-full border px-3.5 py-2 text-xs font-semibold ${
                   selectedFaculty === "all"
                     ? "border-[#081F3D] bg-[#081F3D] text-white"
                     : "border-[#DCE5F2] bg-white text-[#334155] hover:border-[#1764B0]/50 hover:bg-[#F5F8FC] hover:text-[#1764B0]"
@@ -145,7 +145,7 @@ export function ExploreMajorsClient() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSelectedFaculty(faculty)}
-                    className={`ui-action min-h-[40px] cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold ${
+                    className={`ui-action min-h-[44px] cursor-pointer rounded-full border px-3.5 py-2 text-xs font-semibold ${
                       active
                         ? "border-[#1764B0] bg-[#1764B0] text-white"
                         : "border-[#DCE5F2] bg-white text-[#334155] hover:border-[#1764B0]/50 hover:bg-[#F5F8FC] hover:text-[#1764B0]"

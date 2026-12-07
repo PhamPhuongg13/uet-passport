@@ -443,7 +443,7 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
           {/* Foreground Floating Satellite Stickers (rendered last & elevated in 3D space so never covered) */}
           <div
             aria-hidden="true"
-            className="animate-hero-sticker pointer-events-none absolute -top-7 -left-2 z-30 hidden rounded-xl border-2 border-[#0B1F3A] bg-[#FFFDF7] px-2.5 py-1.5 shadow-[3px_3px_0px_#0B1F3A] sm:flex sm:items-center sm:gap-1.5"
+            className="animate-hero-sticker pointer-events-none absolute top-14 -left-10 z-30 hidden rounded-xl border-2 border-[#0B1F3A] bg-[#FFFDF7] px-2.5 py-1.5 shadow-[3px_3px_0px_#0B1F3A] lg:flex lg:items-center lg:gap-1.5"
             style={
               {
                 "--sticker-rot": "-8deg",

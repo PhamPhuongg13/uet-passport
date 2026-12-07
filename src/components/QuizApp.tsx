@@ -35,12 +35,13 @@ function decodeAnswersParam(raw: string): QuizAnswers | null {
 export function QuizApp() {
   const [screen, setScreen] = useState<ScreenMode>("landing");
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [direction, setDirection] = useState<"next" | "prev">("next");
   const [answers, setAnswers] = useState<QuizAnswers>({});
   const [sharedAnswers, setSharedAnswers] = useState<QuizAnswers | null>(null);
   const [origin, setOrigin] = useState("");
   const [hasSavedSession, setHasSavedSession] = useState(false);
 
-  // Hydrate shared result link or in-progress session on client mount
+  // Hydrate shared result link or in-progress session
   useEffect(() => {
     setOrigin(window.location.origin);
 
@@ -76,11 +77,11 @@ export function QuizApp() {
         }
       }
     } catch {
-      // Ignore storage errors in private browsing modes
+      // Ignore storage errors
     }
   }, []);
 
-  // Persist current quiz session
+  // Persist session
   useEffect(() => {
     if (sharedAnswers) return;
     try {
@@ -98,34 +99,36 @@ export function QuizApp() {
     [answers],
   );
 
-  const safeIndex = Math.min(currentIndex, activeQuestions.length - 1);
-  const currentQuestion = activeQuestions[safeIndex];
+  const clampedIndex = Math.min(currentIndex, activeQuestions.length - 1);
+  const currentQuestion = activeQuestions[clampedIndex];
 
   const effectiveAnswers = sharedAnswers ?? answers;
   const result = useMemo(
-    () => (screen === "result" ? evaluateQuiz(effectiveAnswers) : null),
-    [screen, effectiveAnswers],
+    () => evaluateQuiz(effectiveAnswers),
+    [effectiveAnswers],
   );
 
   const shareUrl = useMemo(() => {
     const encoded = encodeAnswersParam(effectiveAnswers);
-    const base = origin || "https://uet-passport.vercel.app";
-    return encoded ? `${base}/?r=${encodeURIComponent(encoded)}` : base;
-  }, [origin, effectiveAnswers]);
+    const base = origin || "https://uet-quiz.vercel.app";
+    return `${base}/?r=${encodeURIComponent(encoded)}`;
+  }, [effectiveAnswers, origin]);
 
   function handleStartFresh() {
     setSharedAnswers(null);
     setAnswers({});
     setCurrentIndex(0);
+    setDirection("next");
     setHasSavedSession(false);
-    setScreen("quiz");
-    if (typeof window !== "undefined" && window.location.search) {
-      window.history.replaceState({}, "", "/");
+    if (window.location.search) {
+      window.history.replaceState({}, "", window.location.pathname);
     }
+    setScreen("quiz");
   }
 
   function handleResume() {
     setSharedAnswers(null);
+    setDirection("next");
     setScreen("quiz");
   }
 
@@ -138,65 +141,64 @@ export function QuizApp() {
   }
 
   function handleBack() {
-    if (safeIndex > 0) {
-      setCurrentIndex(safeIndex - 1);
+    if (clampedIndex > 0) {
+      setDirection("prev");
+      setCurrentIndex(clampedIndex - 1);
     }
   }
 
   function handleNext() {
     if (!currentQuestion || !answers[currentQuestion.id]) return;
-    if (safeIndex < activeQuestions.length - 1) {
-      setCurrentIndex(safeIndex + 1);
+    if (clampedIndex < activeQuestions.length - 1) {
+      setDirection("next");
+      setCurrentIndex(clampedIndex + 1);
     } else {
       setScreen("result");
     }
   }
 
-  function handleExitToLanding() {
+  function handleBackToHome() {
     setSharedAnswers(null);
-    setHasSavedSession(screen !== "result" && Object.keys(answers).length > 0);
-    setScreen("landing");
-    if (typeof window !== "undefined" && window.location.search) {
-      window.history.replaceState({}, "", "/");
+    if (window.location.search) {
+      window.history.replaceState({}, "", window.location.pathname);
     }
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    setScreen("landing");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  if (screen === "landing") {
+    return (
+      <LandingScreen
+        onStart={handleStartFresh}
+        onResume={handleResume}
+        hasSavedSession={hasSavedSession}
+      />
+    );
   }
 
   if (screen === "quiz" && currentQuestion) {
     return (
       <QuizScreen
         question={currentQuestion}
-        currentIndex={safeIndex}
-        totalQuestions={activeQuestions.length}
+        currentStep={clampedIndex}
+        totalSteps={activeQuestions.length}
         selectedOptionId={answers[currentQuestion.id]}
-        onSelectOption={handleSelectOption}
+        direction={direction}
+        onSelect={handleSelectOption}
         onBack={handleBack}
         onNext={handleNext}
-        onExit={handleExitToLanding}
-      />
-    );
-  }
-
-  if (screen === "result" && result) {
-    return (
-      <ResultScreen
-        result={result}
-        shareUrl={shareUrl}
-        isSharedPreview={Boolean(sharedAnswers)}
-        onRestart={handleStartFresh}
-        onBackToHome={handleExitToLanding}
+        onBackToHome={handleBackToHome}
       />
     );
   }
 
   return (
-    <LandingScreen
-      onStart={handleStartFresh}
-      hasInProgress={hasSavedSession}
-      onResume={handleResume}
+    <ResultScreen
+      result={result}
+      shareUrl={shareUrl}
+      isSharedPreview={Boolean(sharedAnswers)}
+      onRestart={handleStartFresh}
+      onBackToHome={handleBackToHome}
     />
   );
 }

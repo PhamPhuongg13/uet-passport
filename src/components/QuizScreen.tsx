@@ -1,202 +1,284 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, HelpCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, Home, Keyboard } from "lucide-react";
 import type { QuizQuestion } from "@/types/quiz";
 
 interface QuizScreenProps {
   question: QuizQuestion;
-  currentIndex: number;
-  totalQuestions: number;
+  currentStep: number;
+  totalSteps: number;
   selectedOptionId?: string;
-  onSelectOption: (optionId: string) => void;
+  direction: "next" | "prev";
+  onSelect: (optionId: string) => void;
   onBack: () => void;
   onNext: () => void;
-  onExit: () => void;
+  onBackToHome: () => void;
 }
-
-const OPTION_LETTERS = ["A", "B", "C", "D", "E", "F"];
-const LETTER_BADGE_BG = [
-  "#CBE7FF",
-  "#F4C95D",
-  "#B8F2D6",
-  "#E6DCFF",
-  "#FFD9CC",
-];
 
 export function QuizScreen({
   question,
-  currentIndex,
-  totalQuestions,
+  currentStep,
+  totalSteps,
   selectedOptionId,
-  onSelectOption,
+  direction,
+  onSelect,
   onBack,
   onNext,
-  onExit,
+  onBackToHome,
 }: QuizScreenProps) {
-  const scrollTargetRef = useRef<HTMLElement | null>(null);
+  const sectionTopRef = useRef<HTMLElement | null>(null);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
-  const lastScrolledQuestionId = useRef<string | null>(null);
+  const isLastStep = currentStep === totalSteps - 1;
+  const progressPct = Math.round(((currentStep + 1) / totalSteps) * 100);
 
-  // Scroll to the question area only after a new question renders, respecting sticky header and reduced motion
+  // Auto-scroll smoothly when question changes and move keyboard focus cleanly
   useEffect(() => {
-    if (lastScrolledQuestionId.current === question.id) return;
-    lastScrolledQuestionId.current = question.id;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    const rafId = window.requestAnimationFrame(() => {
-      scrollTargetRef.current?.scrollIntoView({
-        behavior: reducedMotion ? "auto" : "smooth",
-        block: "start",
-      });
-      headingRef.current?.focus({ preventScroll: true });
+    sectionTopRef.current?.scrollIntoView({
+      behavior: prefersReduced ? "auto" : "smooth",
+      block: "start",
     });
 
-    return () => window.cancelAnimationFrame(rafId);
-  }, [question.id]);
+    const timer = window.setTimeout(() => {
+      headingRef.current?.focus({ preventScroll: true });
+    }, 60);
 
-  const progressPercent = Math.round(
-    ((currentIndex + 1) / totalQuestions) * 100,
-  );
-  const isLast = currentIndex === totalQuestions - 1;
+    return () => window.clearTimeout(timer);
+  }, [question.id, currentStep]);
+
+  // Linear-inspired keyboard-first navigation (1-5 or A-E, Enter, ArrowLeft)
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      const key = event.key;
+      const numericIndex = Number(key) - 1;
+      if (
+        key >= "1" &&
+        key <= "9" &&
+        numericIndex >= 0 &&
+        numericIndex < question.options.length
+      ) {
+        event.preventDefault();
+        onSelect(question.options[numericIndex].id);
+        return;
+      }
+
+      const upper = key.toUpperCase();
+      if (upper >= "A" && upper <= "E") {
+        const letterIndex = upper.charCodeAt(0) - 65;
+        if (letterIndex >= 0 && letterIndex < question.options.length) {
+          event.preventDefault();
+          onSelect(question.options[letterIndex].id);
+          return;
+        }
+      }
+
+      if (key === "ArrowLeft" && currentStep > 0) {
+        event.preventDefault();
+        onBack();
+        return;
+      }
+
+      if (
+        key === "Enter" &&
+        selectedOptionId &&
+        target?.tagName !== "BUTTON" &&
+        target?.tagName !== "A"
+      ) {
+        event.preventDefault();
+        onNext();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [question.options, currentStep, selectedOptionId, onSelect, onBack, onNext]);
 
   return (
     <section
-      ref={scrollTargetRef}
-      className="blueprint-bg min-h-[calc(100vh-140px)] scroll-mt-20 py-4 sm:scroll-mt-24 sm:py-6"
+      ref={sectionTopRef}
+      className="swiss-grid-bg scroll-mt-20 py-5 sm:scroll-mt-24 sm:py-8"
     >
-      {/* Standalone top-left back-to-home button */}
-      <div className="mx-auto mb-3 max-w-6xl px-3 sm:px-6">
-        <button
-          type="button"
-          onClick={onExit}
-          className="neo-btn inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#0B1F3A] hover:bg-[#FFD9CC] sm:text-sm"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Về trang mở đầu</span>
-        </button>
-      </div>
-
-      <div className="mx-auto max-w-3xl px-3 sm:px-6">
-        {/* Progress header */}
-        <div className="neo-card mb-3.5 space-y-2 rounded-2xl bg-white px-4 py-3 sm:px-5 sm:py-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="rounded-lg border-2 border-[#0B1F3A] bg-[#0B1F3A] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#F4C95D]">
-              Câu {currentIndex + 1} / {totalQuestions}
-            </span>
-            <span className="text-xs font-bold text-[#475569]">
-              Tiến độ {progressPercent}%
-            </span>
-          </div>
-
-          <div
-            role="progressbar"
-            aria-valuenow={currentIndex + 1}
-            aria-valuemin={1}
-            aria-valuemax={totalQuestions}
-            aria-label={`Tiến độ: câu ${currentIndex + 1} trên ${totalQuestions}`}
-            className="h-2.5 w-full overflow-hidden rounded-full border-2 border-[#0B1F3A] bg-[#FFFBF2]"
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        {/* Standalone top-left Home return button */}
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={onBackToHome}
+            className="swiss-btn-secondary inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm"
           >
-            <div
-              className="h-full bg-[#0056A3] transition-all duration-300"
-              style={{ width: `${progressPercent}%` }}
-            />
+            <Home className="h-4 w-4 text-[#1764B0]" aria-hidden="true" />
+            <span>Về trang mở đầu</span>
+          </button>
+
+          <div className="hidden items-center gap-1.5 rounded-lg border border-[#D8E2EF] bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-[#475569] sm:inline-flex">
+            <Keyboard className="h-3.5 w-3.5 text-[#1764B0]" aria-hidden="true" />
+            <span>Phím 1–{question.options.length} chọn · Enter tiếp tục</span>
           </div>
         </div>
 
-        {/* Question card */}
+        {/* Precision Stepper Bar */}
+        <div className="bento-card mb-4 rounded-2xl px-4 py-3.5 sm:px-5">
+          <div className="mb-2.5 flex items-center justify-between gap-2 text-xs font-semibold">
+            <span className="font-mono text-[#1764B0]">
+              CÂU HỎI {currentStep + 1} / {totalSteps}
+            </span>
+            <span className="font-mono tabular-nums text-[#475569]">
+              {progressPct}%
+            </span>
+          </div>
+
+          <div
+            className="grid gap-1.5"
+            style={{
+              gridTemplateColumns: `repeat(${totalSteps}, minmax(0, 1fr))`,
+            }}
+            role="progressbar"
+            aria-valuenow={currentStep + 1}
+            aria-valuemin={1}
+            aria-valuemax={totalSteps}
+            aria-label={`Tiến độ ${currentStep + 1} trên ${totalSteps} câu hỏi`}
+          >
+            {Array.from({ length: totalSteps }).map((_, index) => {
+              const isDone = index < currentStep;
+              const isCurrent = index === currentStep;
+              return (
+                <div
+                  key={index}
+                  className={`h-2 rounded-full transition-colors duration-200 ${
+                    isCurrent
+                      ? "bg-[#1764B0]"
+                      : isDone
+                        ? "bg-[#081F3D]"
+                        : "bg-[#E2E8F0]"
+                  }`}
+                />
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Question Card */}
         <div
           key={question.id}
-          className="animate-passport-enter passport-paper neo-card rounded-2xl p-4 sm:p-6"
+          className={`bento-card rounded-2xl p-5 sm:p-7 ${
+            direction === "prev" ? "animate-quiz-prev" : "animate-quiz-next"
+          }`}
         >
-          <div className="min-h-[4.25rem] space-y-1 border-b-2 border-[#0B1F3A] pb-3.5">
+          <div className="mb-5 border-b border-[#E6EEF8] pb-4">
             <h1
               ref={headingRef}
               tabIndex={-1}
-              className="text-base font-extrabold leading-snug text-[#0B1F3A] focus:outline-none sm:text-xl"
+              className="text-xl font-extrabold leading-snug text-[#081F3D] outline-none sm:text-2xl"
             >
               {question.prompt}
             </h1>
-            <p className="text-xs leading-relaxed font-medium text-[#334155] sm:text-sm">
-              {question.subtitle}
-            </p>
+            {question.subtitle && (
+              <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
+                {question.subtitle}
+              </p>
+            )}
           </div>
 
-          {/* Options */}
+          {/* Radio Option Cards with Keycaps & SVG Stroke Checkmark */}
           <div
-            className="mt-3.5 space-y-2"
             role="radiogroup"
-            aria-label={question.prompt}
+            aria-labelledby="quiz-question-options"
+            className="space-y-2.5"
           >
             {question.options.map((option, idx) => {
               const isSelected = selectedOptionId === option.id;
-              const letter = OPTION_LETTERS[idx] ?? String(idx + 1);
-              const badgeBg = option.isUnsure
-                ? "#F1F5F9"
-                : LETTER_BADGE_BG[idx % LETTER_BADGE_BG.length];
-
               return (
                 <button
                   key={option.id}
                   type="button"
                   role="radio"
                   aria-checked={isSelected}
-                  onClick={() => onSelectOption(option.id)}
-                  className={`group flex min-h-[44px] w-full cursor-pointer items-start gap-3 rounded-xl border-2 border-[#0B1F3A] px-3.5 py-2.5 text-left transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0056A3] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_#0B1F3A] sm:px-4 sm:py-3 ${
+                  onClick={() => onSelect(option.id)}
+                  className={`focus-ring group flex min-h-[58px] w-full cursor-pointer items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all duration-150 ${
                     isSelected
-                      ? "-translate-x-0.5 -translate-y-0.5 bg-[#CBE7FF] shadow-[4px_4px_0px_#0B1F3A]"
-                      : option.isUnsure
-                        ? "border-dashed bg-white/85 hover:border-solid hover:bg-[#F1F5F9] hover:shadow-[3px_3px_0px_#0B1F3A]"
-                        : "bg-white shadow-[2px_2px_0px_#0B1F3A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#FFF5D6] hover:shadow-[4px_4px_0px_#0B1F3A]"
+                      ? "border-[#1764B0] bg-[#F5F8FC] shadow-[inset_3px_0_0_#1764B0]"
+                      : "border-[#D8E2EF] bg-white hover:border-[#94B4D8] hover:bg-[#F8FBFF]"
                   }`}
                 >
-                  <span
-                    className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 border-[#0B1F3A] font-mono text-xs font-extrabold transition-colors duration-150"
-                    style={{
-                      backgroundColor: isSelected ? "#0056A3" : badgeBg,
-                      color: isSelected ? "#FFFFFF" : "#0B1F3A",
-                    }}
-                  >
-                    {option.isUnsure ? (
-                      <HelpCircle className="h-3.5 w-3.5" />
-                    ) : (
-                      letter
-                    )}
-                  </span>
+                  <div className="flex items-start gap-3 sm:items-center">
+                    <span
+                      className={`mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-bold transition-colors sm:mt-0 ${
+                        isSelected
+                          ? "border-[#1764B0] bg-[#1764B0] text-white"
+                          : "border-[#D8E2EF] bg-[#F5F8FC] text-[#334155] group-hover:border-[#94B4D8]"
+                      }`}
+                    >
+                      {idx + 1}
+                    </span>
 
-                  <div className="min-w-0 flex-1 space-y-0.5">
-                    <p className="text-sm font-extrabold leading-snug text-[#0B1F3A]">
-                      {option.label}
-                    </p>
-                    <p className="text-xs leading-snug font-medium text-[#334155]">
-                      {option.detail}
-                    </p>
+                    <div>
+                      <p className="text-sm font-bold leading-snug text-[#081F3D] sm:text-base">
+                        {option.label}
+                      </p>
+                      {option.detail && (
+                        <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
+                          {option.detail}
+                        </p>
+                      )}
+                    </div>
                   </div>
 
-                  <span className="mt-1 shrink-0">
-                    {isSelected ? (
-                      <CheckCircle2 className="h-5 w-5 text-[#0056A3]" />
-                    ) : (
-                      <span className="block h-5 w-5 rounded-full border-2 border-[#0B1F3A]/40 bg-white transition-colors duration-150 group-hover:border-[#0B1F3A]" />
-                    )}
+                  {/* Animated SVG Checkmark */}
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                      isSelected
+                        ? "border-[#1764B0] bg-[#1764B0] text-white"
+                        : "border-[#CBD5E1] bg-white text-transparent"
+                    }`}
+                  >
+                    <svg
+                      viewBox="0 0 20 20"
+                      className="h-3.5 w-3.5"
+                      fill="none"
+                    >
+                      <path
+                        d="M5 10.5L8.4 13.8L15.2 6.8"
+                        stroke="currentColor"
+                        strokeWidth="2.3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className={`check-stroke ${
+                          isSelected ? "check-stroke-active" : ""
+                        }`}
+                      />
+                    </svg>
                   </span>
                 </button>
               );
             })}
           </div>
 
-          {/* Navigation buttons */}
-          <div className="mt-4 flex items-center justify-between gap-3 border-t-2 border-[#0B1F3A] pt-3.5">
+          {/* Step Footer Navigation */}
+          <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#E6EEF8] pt-4">
             <button
               type="button"
               onClick={onBack}
-              disabled={currentIndex === 0}
-              className="neo-btn inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-extrabold text-[#0B1F3A] hover:bg-[#F4C95D] disabled:cursor-not-allowed disabled:bg-[#F1F5F9] disabled:text-[#94A3B8] disabled:opacity-70 disabled:shadow-none"
+              disabled={currentStep === 0}
+              className="swiss-btn-secondary inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Quay lại</span>
             </button>
 
@@ -204,10 +286,10 @@ export function QuizScreen({
               type="button"
               onClick={onNext}
               disabled={!selectedOptionId}
-              className="neo-btn inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#0056A3] px-5 py-2.5 text-sm font-extrabold text-white hover:bg-[#0B1F3A] disabled:cursor-not-allowed disabled:bg-[#CBD5E1] disabled:text-[#64748B] disabled:shadow-none"
+              className="swiss-btn-primary inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-45"
             >
-              <span>{isLast ? "Xem kết quả" : "Câu tiếp theo"}</span>
-              <ArrowRight className="h-4 w-4" />
+              <span>{isLastStep ? "Xem kết quả" : "Tiếp tục"}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>

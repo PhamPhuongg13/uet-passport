@@ -21,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "UET Passport — Khám phá 20 ngành đào tạo ĐH Công nghệ, ĐHQGHN",
   description:
-    "Trạm 01 | UET Play: Quiz tương tác giúp học sinh THPT khám phá sở thích công nghệ và tìm hiểu 20 ngành đào tạo theo các Khoa, Viện tại Trường Đại học Công nghệ, ĐHQGHN.",
+    "Trạm 01 | UET Play: Khám phá sở thích công nghệ và tìm hiểu 20 ngành đào tạo theo các Khoa, Viện tại Trường Đại học Công nghệ, ĐHQGHN.",
   openGraph: {
-    title: "UET Passport — Bạn sẽ mở khóa ngành học nào?",
+    title: "UET Passport — Khám phá 20 ngành đào tạo UET",
     description:
       "Khám phá 20 ngành đào tạo UET qua 10 tình huống thực tế. Sản phẩm demo vòng Teamwork SGUET S15.",
     type: "website",
@@ -41,7 +41,7 @@ export default function RootLayout({
       lang="vi"
       className={`${beVietnamPro.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-[#FFFBF2] text-[#0B1F3A] antialiased selection:bg-[#F4C95D]/50 selection:text-[#0B1F3A]">
+      <body className="min-h-screen flex flex-col bg-[#F5F8FC] text-[#081F3D] antialiased selection:bg-[#1764B0]/15 selection:text-[#081F3D]">
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

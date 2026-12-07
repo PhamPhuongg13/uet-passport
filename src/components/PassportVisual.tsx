@@ -1,166 +1,118 @@
-import { Check, Compass, Globe, MapPin, Plane } from "lucide-react";
-import type { InterestCluster } from "@/types/quiz";
+import { Globe, MapPin, Plane, ShieldCheck } from "lucide-react";
 
-export function PassportStamp({
-  cluster,
-  variant = "primary",
-}: {
-  cluster: InterestCluster;
-  variant?: "primary" | "secondary";
-}) {
-  const isPrimary = variant === "primary";
-  const badgeColor = isPrimary ? "#0056A3" : "#475569";
-  const badgeBg = isPrimary ? "#F0F7FF" : "#F8FAFC";
-
+export function PassportVisual() {
   return (
-    <div className="relative flex items-center gap-3.5 rounded-2xl border-2 border-[#0B1F3A] bg-[#FFFDF7] p-4 shadow-[4px_4px_0px_#0B1F3A]">
-      {/* Green circular checkmark badge */}
-      <div
-        aria-hidden="true"
-        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-[3px] border-[#16A34A] bg-[#F0FDF4] text-[#16A34A]"
-      >
-        <Check className="h-7 w-7 stroke-[3]" />
-      </div>
-
-      {/* Interest Group Summary */}
-      <div className="min-w-0 flex-1 space-y-1">
-        <span
-          className="inline-block rounded border px-2 py-0.5 text-[11px] font-extrabold"
-          style={{
-            borderColor: badgeColor,
-            color: badgeColor,
-            backgroundColor: badgeBg,
-          }}
-        >
-          {isPrimary ? "Sở thích nổi bật" : "Sở thích khác của bạn"}
-        </span>
-        <p className="text-sm leading-snug font-extrabold text-[#0B1F3A] sm:text-base">
-          {cluster.name}
-        </p>
-        <p className="text-xs leading-relaxed font-medium text-[#475569]">
-          {cluster.tagline}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-export function PassportBookletVisual() {
-  return (
-    <div className="relative mx-auto w-full max-w-[400px] pt-9 pr-5 pb-4">
-      {/* Inner Visa / Map Page peeking out */}
-      <div
-        aria-hidden="true"
-        className="absolute top-0 right-0 bottom-2 left-5 overflow-hidden rounded-2xl border-2 border-[#0B1F3A] bg-[#FFFDF7] shadow-[5px_5px_0px_#0B1F3A]"
-      >
+    <div className="relative select-none">
+      {/* Main Swiss Digital Passport Card */}
+      <div className="group relative overflow-hidden rounded-2xl border border-[#1E3A5F] bg-gradient-to-br from-[#081F3D] via-[#0B2A52] to-[#081F3D] p-5 text-white shadow-[0_14px_34px_-12px_rgba(8,31,61,0.35)] transition-transform duration-300 sm:p-6">
+        {/* Subtle holographic sheen */}
         <div
-          className="h-full w-full opacity-35"
-          style={{
-            backgroundImage:
-              "radial-gradient(#0B1F3A 0.65px, transparent 0.65px)",
-            backgroundSize: "12px 12px",
-          }}
-        />
-        <div className="absolute top-2 right-3 left-3 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1 rounded-md border border-[#0B1F3A] bg-[#F4C95D] px-2 py-0.5 font-mono text-[9px] font-extrabold text-[#0B1F3A]">
-            <Plane className="h-2.5 w-2.5" />
-            <span>UET PLAY • 2026</span>
-          </span>
-          <span className="inline-flex items-center gap-1 font-mono text-[9px] font-extrabold text-[#0B1F3A]">
-            <MapPin className="h-2.5 w-2.5 text-[#9E2A2B]" />
-            <span>HÀ NỘI • VNU-UET</span>
-          </span>
-        </div>
-        <div className="absolute right-2 bottom-2 rotate-[-8deg] rounded border border-dashed border-[#0056A3] bg-[#CBE7FF]/90 px-1.5 py-0.5 font-mono text-[8px] font-extrabold text-[#0056A3]">
-          UET QUALIFIED
-        </div>
-      </div>
-
-      {/* Main Navy Passport Cover */}
-      <div className="relative mr-5 overflow-hidden rounded-2xl border-2 border-[#0B1F3A] bg-[#0B1F3A] p-5 text-white shadow-[6px_6px_0px_#F4C95D] sm:p-6">
-        <div className="pointer-events-none absolute inset-2.5 rounded-xl border border-[#F4C95D]/45" />
-
-        {/* Subtle world map / flight-route SVG background */}
-        <svg
           aria-hidden="true"
-          viewBox="0 0 320 120"
-          className="pointer-events-none absolute top-14 right-2 left-2 w-[calc(100%-1rem)] opacity-15"
+          className="animate-pass-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/10 to-transparent"
+        />
+
+        {/* Map grid & route curve watermark */}
+        <svg
+          viewBox="0 0 360 220"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-20"
           fill="none"
+          aria-hidden="true"
         >
-          <path
-            d="M15 88 Q 95 18, 175 62 T 305 26"
-            stroke="#F4C95D"
-            strokeWidth="2"
-            strokeDasharray="5 5"
+          <circle
+            cx="285"
+            cy="88"
+            r="62"
+            stroke="#D4B478"
+            strokeWidth="0.9"
+            strokeDasharray="3 4"
           />
-          <circle cx="15" cy="88" r="4" fill="#F4C95D" />
-          <circle cx="175" cy="62" r="3.5" fill="#CBE7FF" />
-          <circle cx="305" cy="26" r="4" fill="#F4C95D" />
+          <ellipse
+            cx="285"
+            cy="88"
+            rx="62"
+            ry="24"
+            stroke="#7CB9E8"
+            strokeWidth="0.8"
+          />
+          <path
+            d="M 28 165 Q 130 68 285 88"
+            stroke="#D4B478"
+            strokeWidth="1.25"
+            strokeDasharray="4 4"
+          />
+          <circle cx="28" cy="165" r="3" fill="#D4B478" />
+          <circle cx="285" cy="88" r="3.5" fill="#7CB9E8" />
         </svg>
 
-        <div className="relative space-y-4">
-          <div className="flex items-center justify-between font-mono text-[10px] font-extrabold tracking-widest text-[#F4C95D] uppercase">
-            <span className="inline-flex items-center gap-1.5">
-              <Globe className="h-3.5 w-3.5" />
-              <span>VNU • UET</span>
+        {/* Top Strip */}
+        <div className="relative flex items-center justify-between border-b border-white/15 pb-3.5">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#D4B478]/45 bg-[#D4B478]/15 text-[#D4B478]">
+              <Globe className="h-4 w-4" aria-hidden="true" />
             </span>
-            <span className="rounded border border-[#F4C95D]/50 px-1.5 py-0.5">
-              2026
-            </span>
+            <div>
+              <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#D4B478]">
+                VNU-UET PASSPORT
+              </p>
+              <p className="text-[11px] font-medium text-white/75">
+                Hồ sơ khám phá ngành học
+              </p>
+            </div>
           </div>
 
-          <div className="space-y-1 border-y border-[#F4C95D]/35 py-3.5 text-center">
-            <p className="text-[11px] font-bold tracking-wider text-[#F4C95D] uppercase">
-              Hành trình khám phá ngành học
-            </p>
-            <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-              UET PASSPORT
-            </h2>
-            <p className="text-xs font-medium text-white/80">
-              Trường Đại học Công nghệ — ĐHQGHN
-            </p>
-          </div>
+          <span className="inline-flex items-center gap-1 rounded-md border border-white/20 bg-white/10 px-2 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#CBE7FF]">
+            <Plane className="h-3 w-3 text-[#D4B478]" aria-hidden="true" />
+            UET · 2026
+          </span>
+        </div>
 
-          {/* Globe + Airplane + Stamp Crest */}
-          <div className="flex items-center justify-center gap-3 py-1">
-            <div className="relative flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#F4C95D] bg-[#13335B]">
-              <Globe className="h-12 w-12 text-[#F4C95D]/90" strokeWidth={1.5} />
-              <div className="absolute -top-1.5 -right-1.5 flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#0B1F3A] bg-[#CBE7FF] text-[#0B1F3A]">
-                <Plane className="h-3.5 w-3.5" />
+        {/* Center Identity Block */}
+        <div className="relative mt-5 flex items-end justify-between gap-4">
+          <div className="space-y-3">
+            {/* Gold biometric passport chip */}
+            <div className="inline-flex items-center gap-2">
+              <div
+                aria-hidden="true"
+                className="flex h-6 w-8 items-center justify-center rounded border border-[#D4B478]/70 bg-gradient-to-br from-[#EBD39D]/25 to-[#D4B478]/10"
+              >
+                <div className="h-2.5 w-4 rounded-xs border border-[#D4B478]/80" />
               </div>
-              <span className="absolute -bottom-2.5 whitespace-nowrap rounded-lg border-2 border-[#0B1F3A] bg-[#F4C95D] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0B1F3A]">
-                20 ngành học
+              <span className="font-mono text-[11px] font-medium tracking-wider text-white/70">
+                TRẠM 01 · UET PLAY
               </span>
             </div>
 
-            <div className="-rotate-6 rounded-xl border-2 border-dashed border-[#CBE7FF]/80 bg-[#13335B]/90 px-2.5 py-2 text-center">
-              <Compass className="mx-auto h-4 w-4 text-[#CBE7FF]" />
-              <p className="mt-0.5 font-mono text-[9px] font-extrabold text-[#CBE7FF]">
-                TRẠM 01
-              </p>
-              <p className="font-mono text-[8px] font-bold text-[#F4C95D]">
-                UET PLAY
+            <div>
+              <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                UET PASSPORT
+              </h2>
+              <p className="mt-0.5 text-xs text-white/80 sm:text-sm">
+                Định vị sở thích công nghệ &amp; 20 ngành đào tạo
               </p>
             </div>
           </div>
 
-          {/* Metadata Strip */}
-          <div className="grid grid-cols-3 gap-2 rounded-xl border border-white/20 bg-white/8 p-2.5 text-center">
-            <div>
-              <p className="text-[10px] text-white/75">Câu hỏi</p>
-              <p className="font-mono text-xs font-extrabold text-[#F4C95D]">
-                10
-              </p>
-            </div>
-            <div className="border-x border-white/20">
-              <p className="text-[10px] text-white/75">Khoa &amp; Viện</p>
-              <p className="font-mono text-xs font-extrabold text-white">08</p>
-            </div>
-            <div>
-              <p className="text-[10px] text-white/75">Mã trường</p>
-              <p className="font-mono text-xs font-extrabold text-white">QHI</p>
-            </div>
+          {/* Compact circular seal */}
+          <div
+            aria-hidden="true"
+            className="flex h-16 w-16 shrink-0 -rotate-6 flex-col items-center justify-center rounded-full border-2 border-dashed border-[#D4B478]/80 bg-[#D4B478]/10 text-center"
+          >
+            <ShieldCheck className="h-4 w-4 text-[#D4B478]" />
+            <span className="mt-0.5 font-mono text-[8px] font-extrabold tracking-widest text-[#EBD39D]">
+              CHECK-IN
+            </span>
           </div>
+        </div>
+
+        {/* Bottom MRZ / Travel telemetry */}
+        <div className="relative mt-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/12 bg-black/20 px-3.5 py-2.5">
+          <div className="flex items-center gap-1.5 text-[11px] text-white/85">
+            <MapPin className="h-3.5 w-3.5 text-[#D4B478]" aria-hidden="true" />
+            <span>Xuân Thủy, Cầu Giấy · Hà Nội</span>
+          </div>
+          <span className="font-mono text-[10px] tracking-[0.16em] text-[#D4B478]/90">
+            P&lt;VNMUET&lt;&lt;PASSPORT2026&lt;&lt;
+          </span>
         </div>
       </div>
     </div>

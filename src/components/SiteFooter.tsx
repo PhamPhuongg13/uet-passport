@@ -1,51 +1,53 @@
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { Compass, ExternalLink } from "lucide-react";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t-2 border-[#0B1F3A] bg-[#0B1F3A] text-white">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-xs font-bold tracking-wider text-[#F4C95D] uppercase">
-              UET Passport • UET Play
-            </span>
-            <span className="rounded-md border border-[#F4C95D]/60 bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-white">
-              Demo Teamwork SGUET S15
-            </span>
+    <footer className="border-t border-[#D8E2EF] bg-white">
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#081F3D]">
+              <Compass className="h-4 w-4 text-[#1764B0]" aria-hidden="true" />
+              <span>UET Passport · UET Play</span>
+              <span className="rounded border border-[#D8E2EF] bg-[#F5F8FC] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#1764B0]">
+                2026
+              </span>
+            </div>
+            <p className="max-w-xl text-xs leading-relaxed text-[#475569]">
+              Kết quả chỉ mang tính gợi ý khám phá ngành học, không thay thế tư vấn
+              hướng nghiệp chính thức.
+            </p>
           </div>
-          <p className="max-w-2xl text-xs leading-relaxed text-white/80">
-            Công cụ gợi ý khám phá ngành học dành cho học sinh THPT, không thay
-            thế tư vấn tuyển sinh chính thức hay hướng nghiệp chuyên sâu. Không
-            thu thập dữ liệu cá nhân.
-          </p>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#334155]">
+            <Link
+              href="/"
+              className="focus-ring inline-flex min-h-[36px] items-center rounded px-1 hover:text-[#1764B0]"
+            >
+              Khám phá ngành học
+            </Link>
+            <Link
+              href="/explore"
+              className="focus-ring inline-flex min-h-[36px] items-center rounded px-1 hover:text-[#1764B0]"
+            >
+              20 ngành học UET
+            </Link>
+            <a
+              href="https://tuyensinh.uet.vnu.edu.vn/"
+              target="_blank"
+              rel="noreferrer"
+              className="focus-ring inline-flex min-h-[36px] items-center gap-1 rounded px-1 text-[#1764B0] hover:underline"
+            >
+              <span>Cổng tuyển sinh UET</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-white/90">
-          <Link
-            href="/explore"
-            className="rounded px-1 py-0.5 transition-colors duration-150 hover:text-[#F4C95D] hover:underline focus-visible:outline-2 focus-visible:outline-[#F4C95D]"
-          >
-            Khám phá 20 ngành học
-          </Link>
-          <a
-            href="https://tuyensinh.uet.vnu.edu.vn/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded px-1 py-0.5 transition-colors duration-150 hover:text-[#F4C95D] hover:underline focus-visible:outline-2 focus-visible:outline-[#F4C95D]"
-          >
-            <span>Cổng tuyển sinh UET</span>
-            <ExternalLink className="h-3 w-3" />
-          </a>
-          <a
-            href="https://uet.vnu.edu.vn/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded px-1 py-0.5 transition-colors duration-150 hover:text-[#F4C95D] hover:underline focus-visible:outline-2 focus-visible:outline-[#F4C95D]"
-          >
-            <span>uet.vnu.edu.vn</span>
-            <ExternalLink className="h-3 w-3" />
-          </a>
+        <div className="mt-5 flex flex-col gap-1 border-t border-[#E6EEF8] pt-4 text-[11px] text-[#64748B] sm:flex-row sm:items-center sm:justify-between">
+          <span>Trường Đại học Công nghệ, ĐHQGHN — VNU UET</span>
+          <span className="font-mono">Teamwork SGUET S15</span>
         </div>
       </div>
     </footer>

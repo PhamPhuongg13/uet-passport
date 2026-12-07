@@ -35,12 +35,12 @@ function decodeAnswersParam(raw: string): QuizAnswers | null {
 export function QuizApp() {
   const [screen, setScreen] = useState<ScreenMode>("landing");
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [direction, setDirection] = useState<"forward" | "backward">("forward");
   const [answers, setAnswers] = useState<QuizAnswers>({});
   const [sharedAnswers, setSharedAnswers] = useState<QuizAnswers | null>(null);
   const [origin, setOrigin] = useState("");
   const [hasSavedSession, setHasSavedSession] = useState(false);
 
-  // Hydrate shared result link or in-progress session on client mount
   useEffect(() => {
     setOrigin(window.location.origin);
 
@@ -76,11 +76,10 @@ export function QuizApp() {
         }
       }
     } catch {
-      // Ignore storage errors in private browsing modes
+      // Ignore storage errors
     }
   }, []);
 
-  // Persist current quiz session
   useEffect(() => {
     if (sharedAnswers) return;
     try {
@@ -109,7 +108,7 @@ export function QuizApp() {
 
   const shareUrl = useMemo(() => {
     const encoded = encodeAnswersParam(effectiveAnswers);
-    const base = origin || "https://uet-passport.vercel.app";
+    const base = origin || "https://uet-quiz.vercel.app";
     return encoded ? `${base}/?r=${encodeURIComponent(encoded)}` : base;
   }, [origin, effectiveAnswers]);
 
@@ -117,6 +116,7 @@ export function QuizApp() {
     setSharedAnswers(null);
     setAnswers({});
     setCurrentIndex(0);
+    setDirection("forward");
     setHasSavedSession(false);
     setScreen("quiz");
     if (typeof window !== "undefined" && window.location.search) {
@@ -126,6 +126,7 @@ export function QuizApp() {
 
   function handleResume() {
     setSharedAnswers(null);
+    setDirection("forward");
     setScreen("quiz");
   }
 
@@ -139,6 +140,7 @@ export function QuizApp() {
 
   function handleBack() {
     if (safeIndex > 0) {
+      setDirection("backward");
       setCurrentIndex(safeIndex - 1);
     }
   }
@@ -146,6 +148,7 @@ export function QuizApp() {
   function handleNext() {
     if (!currentQuestion || !answers[currentQuestion.id]) return;
     if (safeIndex < activeQuestions.length - 1) {
+      setDirection("forward");
       setCurrentIndex(safeIndex + 1);
     } else {
       setScreen("result");
@@ -171,6 +174,7 @@ export function QuizApp() {
         question={currentQuestion}
         currentIndex={safeIndex}
         totalQuestions={activeQuestions.length}
+        direction={direction}
         selectedOptionId={answers[currentQuestion.id]}
         onSelectOption={handleSelectOption}
         onBack={handleBack}

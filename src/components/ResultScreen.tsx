@@ -11,6 +11,7 @@ import {
   ChevronDown,
   ChevronUp,
   Compass,
+  Download,
   ExternalLink,
   RotateCcw,
   Share2,
@@ -18,7 +19,8 @@ import {
 } from "lucide-react";
 import { CLUSTER_MAP } from "@/data/clusters";
 import { FireworksCanvas } from "@/components/FireworksCanvas";
-import { PassportStamp } from "@/components/PassportVisual";
+import { PassportStamp, PassportStampSeal } from "@/components/PassportVisual";
+import { downloadPassportCard } from "@/lib/exportPassportImage";
 import type { QuizResult } from "@/types/quiz";
 
 interface ResultScreenProps {
@@ -37,6 +39,7 @@ export function ResultScreen({
   onBackToHome,
 }: ResultScreenProps) {
   const [copied, setCopied] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const resultTopRef = useRef<HTMLElement | null>(null);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const [expandedCodes, setExpandedCodes] = useState<Record<string, boolean>>(
@@ -46,7 +49,6 @@ export function ResultScreen({
     },
   );
 
-  // Scroll smoothly to top of result once rendered and focus the result heading
   useEffect(() => {
     const first = result.recommendations[0]?.major.code;
     setExpandedCodes(first ? { [first]: true } : {});
@@ -77,7 +79,7 @@ export function ResultScreen({
     const topTitles = result.recommendations
       .map((r) => `${r.major.code} – ${r.major.name}`)
       .join(", ");
-    const shareText = `Mình vừa hoàn thành UET Passport và khám phá nhóm "${result.primaryStamp.name}". 3 ngành UET gợi ý: ${topTitles}. Thử ngay cùng UET Passport!`;
+    const shareText = `Mình vừa hoàn thành UET Passport với nhóm "${result.primaryStamp.name}". 3 ngành UET gợi ý: ${topTitles}. Thử ngay cùng UET Passport!`;
 
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
@@ -88,7 +90,7 @@ export function ResultScreen({
         });
         return;
       } catch {
-        // Fall back to clipboard copy
+        // Fall back to clipboard
       }
     }
 
@@ -103,20 +105,29 @@ export function ResultScreen({
     }
   }
 
+  async function handleDownloadPassport() {
+    if (downloading) return;
+    setDownloading(true);
+    try {
+      await downloadPassportCard(result);
+    } finally {
+      setDownloading(false);
+    }
+  }
+
   return (
     <section
       ref={resultTopRef}
-      className="blueprint-bg relative scroll-mt-20 py-5 sm:scroll-mt-24 sm:py-8"
+      className="editorial-bg relative scroll-mt-20 py-5 sm:scroll-mt-24 sm:py-8"
     >
-      {/* Triggers exactly once per ResultScreen mount on quiz completion */}
       {!isSharedPreview && <FireworksCanvas triggerKey={1} />}
 
-      {/* Standalone top-left back-to-home button */}
+      {/* Standalone top-left return */}
       <div className="mx-auto mb-3.5 max-w-6xl px-3 sm:px-6">
         <button
           type="button"
           onClick={onBackToHome}
-          className="neo-btn inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-3.5 py-2 text-xs font-extrabold text-[#0B1F3A] hover:bg-[#F4C95D] sm:text-sm"
+          className="interactive-control inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#DCE5F2] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#334155] hover:border-[#1764B0]/50 hover:bg-[#1764B0]/5 hover:text-[#1764B0] sm:text-sm"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Quay lại trang mở đầu</span>
@@ -125,60 +136,58 @@ export function ResultScreen({
 
       <div className="mx-auto max-w-5xl space-y-6 px-3 sm:px-6">
         {isSharedPreview && (
-          <div className="neo-card flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#F4C95D] px-4 py-3 text-sm text-[#0B1F3A]">
-            <span className="font-semibold">
+          <div className="editorial-card flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#FAF7F0] px-4 py-3 text-sm text-[#081F3D]">
+            <span className="font-medium">
               Bạn đang xem kết quả <strong>UET Passport</strong> được chia sẻ từ
               bạn bè.
             </span>
             <button
               type="button"
               onClick={onRestart}
-              className="neo-btn cursor-pointer rounded-lg bg-[#0056A3] px-3.5 py-1.5 text-xs font-extrabold text-white hover:bg-[#0B1F3A]"
+              className="interactive-control cursor-pointer rounded-full bg-[#1764B0] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#081F3D]"
             >
               Làm trắc nghiệm của bạn
             </button>
           </div>
         )}
 
-        {/* Top Summary Card */}
-        <div className="animate-passport-enter passport-paper neo-card overflow-hidden rounded-2xl">
-          <div className="border-b-2 border-[#0B1F3A] bg-[#0B1F3A] px-5 py-3 text-white sm:px-8">
+        {/* Open Passport Spread */}
+        <div className="animate-passport-reveal passport-paper editorial-card overflow-hidden rounded-3xl border border-[#D4B478]/60">
+          <div className="border-b border-[#D4B478]/35 bg-[#081F3D] px-5 py-3.5 text-white sm:px-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-xs font-extrabold tracking-wider text-[#F4C95D] uppercase">
-                UET PASSPORT • KẾT QUẢ KHÁM PHÁ
+              <span className="font-mono text-xs font-bold tracking-wider text-[#D4B478] uppercase">
+                UET Passport • Hoàn thành hành trình khám phá
+              </span>
+              <span className="text-[11px] text-white/75">
+                Dấu kỷ niệm khám phá — không phải chứng nhận xét tuyển
               </span>
             </div>
           </div>
 
-          <div className="space-y-5 p-5 sm:p-7">
-            <div className="space-y-1.5">
+          <div className="space-y-6 p-5 sm:p-8">
+            <div className="space-y-2">
               <h1
                 ref={headingRef}
                 tabIndex={-1}
-                className="text-2xl font-extrabold text-[#0B1F3A] focus:outline-none sm:text-3xl"
+                className="text-2xl font-extrabold text-[#081F3D] focus:outline-none sm:text-3xl"
               >
                 {result.confidenceLevel === "low"
                   ? "Bạn đang muốn tìm hiểu nhiều hướng khác nhau"
                   : "Bạn thuộc nhóm công nghệ nào?"}
               </h1>
-              <p className="max-w-3xl text-sm leading-relaxed font-medium text-[#1E293B] sm:text-base">
+              <p className="max-w-3xl text-sm leading-relaxed text-[#334155] sm:text-base">
                 {result.summaryNote}
               </p>
             </div>
 
             {result.confidenceLevel === "low" ? (
-              <div className="inline-flex items-center gap-3.5 rounded-2xl border-2 border-[#0B1F3A] bg-[#FFFDF7] p-4 shadow-[4px_4px_0px_#0B1F3A]">
-                <div
-                  aria-hidden="true"
-                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-[3px] border-[#16A34A] bg-[#F0FDF4] text-[#16A34A]"
-                >
-                  <Check className="h-7 w-7 stroke-[3]" />
-                </div>
+              <div className="flex items-center gap-4 rounded-2xl border border-[#DCE5F2] bg-white p-4 shadow-xs">
+                <PassportStampSeal variant="primary" />
                 <div>
-                  <p className="text-xs font-extrabold text-[#0056A3]">
+                  <span className="inline-block rounded-full bg-[#1764B0]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#1764B0]">
                     Khám phá đa hướng
-                  </p>
-                  <p className="text-sm font-extrabold text-[#0B1F3A]">
+                  </span>
+                  <p className="mt-1 text-base font-extrabold text-[#081F3D]">
                     Chưa nghiêng hẳn về một nhóm cố định
                   </p>
                 </div>
@@ -198,12 +207,12 @@ export function ResultScreen({
               </div>
             )}
 
-            {/* Primary Actions */}
-            <div className="flex flex-wrap items-center gap-3 border-t-2 border-[#0B1F3A]/15 pt-4">
+            {/* Action row */}
+            <div className="flex flex-wrap items-center gap-2.5 border-t border-[#D4B478]/35 pt-5">
               <button
                 type="button"
                 onClick={handleShare}
-                className="neo-btn inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#0056A3] px-4 py-2.5 text-sm font-extrabold text-white hover:bg-[#0B1F3A]"
+                className="interactive-control inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1764B0] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#081F3D]"
               >
                 {copied ? (
                   <>
@@ -220,8 +229,20 @@ export function ResultScreen({
 
               <button
                 type="button"
+                onClick={handleDownloadPassport}
+                disabled={downloading}
+                className="interactive-control inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#D4B478] bg-white px-4 py-2.5 text-sm font-semibold text-[#081F3D] hover:bg-[#D4B478]/20 disabled:opacity-60"
+              >
+                <Download className="h-4 w-4 text-[#1764B0]" />
+                <span>
+                  {downloading ? "Đang tạo ảnh..." : "Tải ảnh hộ chiếu"}
+                </span>
+              </button>
+
+              <button
+                type="button"
                 onClick={onRestart}
-                className="neo-btn inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-extrabold text-[#0B1F3A] hover:bg-[#CBE7FF] hover:text-[#0056A3]"
+                className="interactive-control inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DCE5F2] bg-white px-4 py-2.5 text-sm font-semibold text-[#081F3D] hover:border-[#1764B0]/50 hover:bg-[#F5F8FC] hover:text-[#1764B0]"
               >
                 <RotateCcw className="h-4 w-4" />
                 <span>Làm lại trắc nghiệm</span>
@@ -229,9 +250,9 @@ export function ResultScreen({
 
               <Link
                 href="/explore"
-                className="neo-btn inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#F4C95D] px-4 py-2.5 text-sm font-extrabold text-[#0B1F3A] hover:bg-[#E7B740]"
+                className="interactive-control inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DCE5F2] bg-white px-4 py-2.5 text-sm font-semibold text-[#081F3D] hover:border-[#D4B478] hover:bg-[#FAF7F0]"
               >
-                <Compass className="h-4 w-4" />
+                <Compass className="h-4 w-4 text-[#1764B0]" />
                 <span>Khám phá 20 ngành học</span>
               </Link>
             </div>
@@ -240,7 +261,7 @@ export function ResultScreen({
 
         {/* Top 3 Recommended Majors */}
         <div className="space-y-4">
-          <h2 className="text-xl font-extrabold text-[#0B1F3A] sm:text-2xl">
+          <h2 className="text-xl font-extrabold text-[#081F3D] sm:text-2xl">
             3 ngành học gợi ý dành cho bạn
           </h2>
 
@@ -252,65 +273,64 @@ export function ResultScreen({
               return (
                 <article
                   key={major.code}
-                  className="neo-card rounded-2xl bg-white p-5 sm:p-6"
+                  className={`editorial-card rounded-2xl bg-white p-5 sm:p-6 ${
+                    rank === 1 ? "border-[#D4B478]/80" : ""
+                  }`}
                 >
-                  <div className="space-y-1.5 border-b-2 border-[#0B1F3A]/15 pb-4">
+                  <div className="space-y-1.5 border-b border-[#DCE5F2] pb-4">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className={`rounded-lg border-2 border-[#0B1F3A] px-2.5 py-0.5 text-xs font-extrabold ${
+                        className={`rounded-full px-3 py-0.5 text-xs font-bold ${
                           rank === 1
-                            ? "bg-[#F4C95D] text-[#0B1F3A]"
-                            : "bg-[#CBE7FF] text-[#0B1F3A]"
+                            ? "bg-[#D4B478]/30 text-[#081F3D]"
+                            : "bg-[#1764B0]/10 text-[#1764B0]"
                         }`}
                       >
                         {badge}
                       </span>
-                      <span className="rounded-lg border-2 border-[#0B1F3A] bg-[#0B1F3A] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#F4C95D]">
+                      <span className="rounded-md bg-[#081F3D] px-2.5 py-0.5 font-mono text-xs font-bold text-[#D4B478]">
                         {major.code}
                       </span>
                       {major.admissionCode && (
-                        <span className="font-mono text-xs font-semibold text-[#475569]">
+                        <span className="font-mono text-xs font-medium text-[#64748B]">
                           Mã ngành: {major.admissionCode}
                         </span>
                       )}
                     </div>
 
-                    <h3 className="text-xl font-extrabold text-[#0B1F3A] sm:text-2xl">
+                    <h3 className="text-xl font-extrabold text-[#081F3D] sm:text-2xl">
                       {major.name}
                     </h3>
                     <p className="text-xs font-semibold text-[#475569] sm:text-sm">
                       {major.faculty} • Nhóm sở thích: {cluster.name}
                     </p>
-                    <p className="pt-1 text-sm leading-relaxed font-medium text-[#334155]">
+                    <p className="pt-1 text-sm leading-relaxed text-[#334155]">
                       {major.summary}
                     </p>
                   </div>
 
                   {/* Why recommended */}
-                  <div
-                    className="mt-4 rounded-xl border-2 border-[#0B1F3A] p-3.5 sm:p-4"
-                    style={{ backgroundColor: cluster.badgeBg }}
-                  >
-                    <p className="text-xs font-extrabold text-[#0B1F3A] uppercase">
+                  <div className="mt-4 rounded-xl border border-[#DCE5F2] bg-[#F5F8FC] p-3.5 sm:p-4">
+                    <p className="text-xs font-bold text-[#1764B0] uppercase">
                       Vì sao bạn nên tìm hiểu ngành này?
                     </p>
-                    <ul className="mt-1.5 space-y-1 text-sm font-medium text-[#0B1F3A]">
+                    <ul className="mt-1.5 space-y-1 text-sm text-[#081F3D]">
                       {reasons.map((reason, idx) => (
                         <li key={idx} className="flex items-start gap-2">
-                          <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full border border-[#0B1F3A] bg-white" />
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1764B0]" />
                           <span>{reason}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  {/* Accordion toggle */}
+                  {/* Accordion Controls */}
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                     <button
                       type="button"
                       aria-expanded={isExpanded}
                       onClick={() => toggleExpand(major.code)}
-                      className="neo-btn inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#FFFBF2] px-3.5 py-2 text-xs font-extrabold text-[#0B1F3A] hover:bg-[#F4C95D] sm:text-sm"
+                      className="interactive-control inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#DCE5F2] bg-[#FAF7F0] px-4 py-2 text-xs font-semibold text-[#081F3D] hover:border-[#D4B478] hover:bg-[#D4B478]/20 sm:text-sm"
                     >
                       {isExpanded ? (
                         <>
@@ -329,88 +349,94 @@ export function ResultScreen({
                       href={major.officialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="neo-btn inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#CBE7FF] px-3.5 py-2 text-xs font-extrabold text-[#0B1F3A] hover:bg-[#0056A3] hover:text-white sm:text-sm"
+                      className="interactive-control inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#1764B0]/25 bg-[#1764B0]/5 px-4 py-2 text-xs font-semibold text-[#1764B0] hover:bg-[#1764B0] hover:text-white sm:text-sm"
                     >
                       <span>Xem trên trang UET</span>
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   </div>
 
-                  {/* Expanded Accordion Content */}
-                  {isExpanded && (
-                    <div className="mt-4 grid gap-5 border-t-2 border-[#0B1F3A]/15 pt-4 md:grid-cols-2">
-                      <div className="space-y-2">
-                        <h4 className="flex items-center gap-1.5 text-sm font-extrabold text-[#0B1F3A]">
-                          <BookOpen className="h-4 w-4 text-[#0056A3]" />
-                          <span>Bạn sẽ học gì?</span>
-                        </h4>
-                        <ul className="space-y-1.5 text-xs leading-relaxed font-medium text-[#334155] sm:text-sm">
-                          {major.whatYouStudy.map((item, idx) => (
-                            <li key={idx} className="flex items-start gap-2">
-                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0056A3]" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="space-y-3">
+                  {/* Smooth CSS Grid Accordion */}
+                  <div
+                    className={`grid transition-[grid-template-rows] duration-200 ease-out ${
+                      isExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="mt-4 grid gap-5 border-t border-[#DCE5F2] pt-4 md:grid-cols-2">
                         <div className="space-y-2">
-                          <h4 className="flex items-center gap-1.5 text-sm font-extrabold text-[#0B1F3A]">
-                            <Sparkles className="h-4 w-4 text-[#B45309]" />
-                            <span>Điểm nổi bật</span>
+                          <h4 className="flex items-center gap-1.5 text-sm font-bold text-[#081F3D]">
+                            <BookOpen className="h-4 w-4 text-[#1764B0]" />
+                            <span>Bạn sẽ học gì?</span>
                           </h4>
-                          <ul className="space-y-1.5 text-xs leading-relaxed font-medium text-[#334155] sm:text-sm">
-                            {major.highlights.map((item, idx) => (
+                          <ul className="space-y-1.5 text-xs leading-relaxed text-[#334155] sm:text-sm">
+                            {major.whatYouStudy.map((item, idx) => (
                               <li key={idx} className="flex items-start gap-2">
-                                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B45309]" />
+                                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1764B0]" />
                                 <span>{item}</span>
                               </li>
                             ))}
                           </ul>
                         </div>
 
-                        <div className="space-y-1.5">
-                          <p className="flex items-center gap-1.5 text-xs font-extrabold text-[#0B1F3A]">
-                            <Briefcase className="h-3.5 w-3.5 text-[#0056A3]" />
-                            <span>Cơ hội nghề nghiệp:</span>
-                          </p>
-                          <div className="flex flex-wrap gap-1.5">
-                            {major.careerPaths.map((career) => (
-                              <span
-                                key={career}
-                                className="rounded-lg border border-[#0B1F3A] bg-[#FFFBF2] px-2.5 py-1 text-xs font-bold text-[#0B1F3A]"
-                              >
-                                {career}
-                              </span>
-                            ))}
+                        <div className="space-y-3">
+                          <div className="space-y-2">
+                            <h4 className="flex items-center gap-1.5 text-sm font-bold text-[#081F3D]">
+                              <Sparkles className="h-4 w-4 text-[#B45309]" />
+                              <span>Điểm nổi bật</span>
+                            </h4>
+                            <ul className="space-y-1.5 text-xs leading-relaxed text-[#334155] sm:text-sm">
+                              {major.highlights.map((item, idx) => (
+                                <li key={idx} className="flex items-start gap-2">
+                                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4B478]" />
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <p className="flex items-center gap-1.5 text-xs font-bold text-[#081F3D]">
+                              <Briefcase className="h-3.5 w-3.5 text-[#1764B0]" />
+                              <span>Cơ hội nghề nghiệp:</span>
+                            </p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {major.careerPaths.map((career) => (
+                                <span
+                                  key={career}
+                                  className="rounded-full border border-[#DCE5F2] bg-[#F5F8FC] px-2.5 py-1 text-xs font-medium text-[#334155]"
+                                >
+                                  {career}
+                                </span>
+                              ))}
+                            </div>
                           </div>
                         </div>
                       </div>
                     </div>
-                  )}
+                  </div>
                 </article>
               );
             })}
           </div>
         </div>
 
-        {/* Single Concise Note */}
+        {/* Single Note */}
         <div
           role="note"
-          className="neo-card flex items-start gap-3 rounded-2xl bg-[#FFFDF7] p-4 text-xs leading-relaxed text-[#334155] sm:p-5 sm:text-sm"
+          className="editorial-card flex items-start gap-3 rounded-2xl bg-white p-4 text-xs leading-relaxed text-[#475569] sm:p-5 sm:text-sm"
         >
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#0056A3]" />
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#1764B0]" />
           <div className="space-y-0.5">
-            <p className="font-extrabold text-[#0B1F3A]">Lưu ý</p>
+            <p className="font-bold text-[#081F3D]">Lưu ý</p>
             <p>
-              Kết quả chỉ mang tính gợi ý khám phá sở thích. Bạn có thể xem
-              thông tin tuyển sinh chính thức của Trường Đại học Công nghệ tại{" "}
+              Kết quả chỉ mang tính gợi ý khám phá sở thích. Xem đề án tuyển
+              sinh chính thức của Trường Đại học Công nghệ tại{" "}
               <a
                 href="https://tuyensinh.uet.vnu.edu.vn/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-bold text-[#0056A3] underline transition-colors duration-150 hover:text-[#0B1F3A]"
+                className="font-semibold text-[#1764B0] underline hover:text-[#081F3D]"
               >
                 tuyensinh.uet.vnu.edu.vn
               </a>

@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, HelpCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, HelpCircle } from "lucide-react";
 import type { QuizQuestion } from "@/types/quiz";
 
 interface QuizScreenProps {
   question: QuizQuestion;
   currentIndex: number;
   totalQuestions: number;
+  direction?: "forward" | "backward";
   selectedOptionId?: string;
   onSelectOption: (optionId: string) => void;
   onBack: () => void;
@@ -16,18 +17,12 @@ interface QuizScreenProps {
 }
 
 const OPTION_LETTERS = ["A", "B", "C", "D", "E", "F"];
-const LETTER_BADGE_BG = [
-  "#CBE7FF",
-  "#F4C95D",
-  "#B8F2D6",
-  "#E6DCFF",
-  "#FFD9CC",
-];
 
 export function QuizScreen({
   question,
   currentIndex,
   totalQuestions,
+  direction = "forward",
   selectedOptionId,
   onSelectOption,
   onBack,
@@ -38,7 +33,6 @@ export function QuizScreen({
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const lastScrolledQuestionId = useRef<string | null>(null);
 
-  // Scroll to the question area only after a new question renders, respecting sticky header and reduced motion
   useEffect(() => {
     if (lastScrolledQuestionId.current === question.id) return;
     lastScrolledQuestionId.current = question.id;
@@ -62,18 +56,22 @@ export function QuizScreen({
     ((currentIndex + 1) / totalQuestions) * 100,
   );
   const isLast = currentIndex === totalQuestions - 1;
+  const transitionClass =
+    direction === "backward"
+      ? "animate-slide-backward"
+      : "animate-slide-forward";
 
   return (
     <section
       ref={scrollTargetRef}
-      className="blueprint-bg min-h-[calc(100vh-140px)] scroll-mt-20 py-4 sm:scroll-mt-24 sm:py-6"
+      className="editorial-bg min-h-[calc(100vh-140px)] scroll-mt-20 py-4 sm:scroll-mt-24 sm:py-6"
     >
-      {/* Standalone top-left back-to-home button */}
+      {/* Top-left standalone exit button */}
       <div className="mx-auto mb-3 max-w-6xl px-3 sm:px-6">
         <button
           type="button"
           onClick={onExit}
-          className="neo-btn inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#0B1F3A] hover:bg-[#FFD9CC] sm:text-sm"
+          className="interactive-control inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#DCE5F2] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#334155] hover:border-[#1764B0]/50 hover:bg-[#1764B0]/5 hover:text-[#1764B0] sm:text-sm"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Về trang mở đầu</span>
@@ -81,14 +79,14 @@ export function QuizScreen({
       </div>
 
       <div className="mx-auto max-w-3xl px-3 sm:px-6">
-        {/* Progress header */}
-        <div className="neo-card mb-3.5 space-y-2 rounded-2xl bg-white px-4 py-3 sm:px-5 sm:py-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="rounded-lg border-2 border-[#0B1F3A] bg-[#0B1F3A] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#F4C95D]">
+        {/* Segmented Progress Header */}
+        <div className="editorial-card mb-3.5 rounded-2xl bg-white px-4 py-3 sm:px-6 sm:py-3.5">
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <span className="font-mono text-xs font-bold text-[#1764B0]">
               Câu {currentIndex + 1} / {totalQuestions}
             </span>
-            <span className="text-xs font-bold text-[#475569]">
-              Tiến độ {progressPercent}%
+            <span className="text-xs font-medium text-[#64748B]">
+              {progressPercent}% hoàn thành
             </span>
           </div>
 
@@ -98,34 +96,46 @@ export function QuizScreen({
             aria-valuemin={1}
             aria-valuemax={totalQuestions}
             aria-label={`Tiến độ: câu ${currentIndex + 1} trên ${totalQuestions}`}
-            className="h-2.5 w-full overflow-hidden rounded-full border-2 border-[#0B1F3A] bg-[#FFFBF2]"
+            className="grid grid-cols-10 gap-1.5"
           >
-            <div
-              className="h-full bg-[#0056A3] transition-all duration-300"
-              style={{ width: `${progressPercent}%` }}
-            />
+            {Array.from({ length: totalQuestions }).map((_, idx) => {
+              const completed = idx < currentIndex;
+              const current = idx === currentIndex;
+              return (
+                <span
+                  key={idx}
+                  className={`h-1.5 rounded-full transition-colors duration-200 ${
+                    current
+                      ? "bg-[#D4B478]"
+                      : completed
+                        ? "bg-[#1764B0]"
+                        : "bg-[#DCE5F2]"
+                  }`}
+                />
+              );
+            })}
           </div>
         </div>
 
-        {/* Question card */}
+        {/* Question Card with Directional Transition */}
         <div
           key={question.id}
-          className="animate-passport-enter passport-paper neo-card rounded-2xl p-4 sm:p-6"
+          className={`${transitionClass} editorial-card rounded-2xl bg-white p-4 sm:p-6`}
         >
-          <div className="min-h-[4.25rem] space-y-1 border-b-2 border-[#0B1F3A] pb-3.5">
+          <div className="min-h-[4rem] space-y-1 border-b border-[#DCE5F2] pb-3.5">
             <h1
               ref={headingRef}
               tabIndex={-1}
-              className="text-base font-extrabold leading-snug text-[#0B1F3A] focus:outline-none sm:text-xl"
+              className="text-base font-bold leading-snug text-[#081F3D] focus:outline-none sm:text-xl"
             >
               {question.prompt}
             </h1>
-            <p className="text-xs leading-relaxed font-medium text-[#334155] sm:text-sm">
+            <p className="text-xs leading-relaxed text-[#475569] sm:text-sm">
               {question.subtitle}
             </p>
           </div>
 
-          {/* Options */}
+          {/* Radio Option Cards */}
           <div
             className="mt-3.5 space-y-2"
             role="radiogroup"
@@ -134,9 +144,6 @@ export function QuizScreen({
             {question.options.map((option, idx) => {
               const isSelected = selectedOptionId === option.id;
               const letter = OPTION_LETTERS[idx] ?? String(idx + 1);
-              const badgeBg = option.isUnsure
-                ? "#F1F5F9"
-                : LETTER_BADGE_BG[idx % LETTER_BADGE_BG.length];
 
               return (
                 <button
@@ -145,20 +152,30 @@ export function QuizScreen({
                   role="radio"
                   aria-checked={isSelected}
                   onClick={() => onSelectOption(option.id)}
-                  className={`group flex min-h-[44px] w-full cursor-pointer items-start gap-3 rounded-xl border-2 border-[#0B1F3A] px-3.5 py-2.5 text-left transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0056A3] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_#0B1F3A] sm:px-4 sm:py-3 ${
+                  className={`group interactive-control relative flex min-h-[44px] w-full cursor-pointer items-start gap-3 overflow-hidden rounded-xl border px-3.5 py-2.5 text-left sm:px-4 sm:py-3 ${
                     isSelected
-                      ? "-translate-x-0.5 -translate-y-0.5 bg-[#CBE7FF] shadow-[4px_4px_0px_#0B1F3A]"
+                      ? "border-[#1764B0] bg-[#1764B0]/[0.06] ring-1 ring-[#1764B0]"
                       : option.isUnsure
-                        ? "border-dashed bg-white/85 hover:border-solid hover:bg-[#F1F5F9] hover:shadow-[3px_3px_0px_#0B1F3A]"
-                        : "bg-white shadow-[2px_2px_0px_#0B1F3A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#FFF5D6] hover:shadow-[4px_4px_0px_#0B1F3A]"
+                        ? "border-dashed border-[#CBD5E1] bg-[#F8FAFC] hover:border-[#1764B0]/50 hover:bg-white"
+                        : "border-[#DCE5F2] bg-white hover:border-[#1764B0]/50 hover:bg-[#F5F8FC]"
                   }`}
                 >
+                  {/* Left vertical accent bar when selected */}
                   <span
-                    className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 border-[#0B1F3A] font-mono text-xs font-extrabold transition-colors duration-150"
-                    style={{
-                      backgroundColor: isSelected ? "#0056A3" : badgeBg,
-                      color: isSelected ? "#FFFFFF" : "#0B1F3A",
-                    }}
+                    aria-hidden="true"
+                    className={`absolute top-0 bottom-0 left-0 w-1 transition-opacity duration-150 ${
+                      isSelected ? "bg-[#1764B0] opacity-100" : "opacity-0"
+                    }`}
+                  />
+
+                  <span
+                    className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold transition-colors duration-150 ${
+                      isSelected
+                        ? "bg-[#1764B0] text-white"
+                        : option.isUnsure
+                          ? "bg-[#E2E8F0] text-[#475569]"
+                          : "bg-[#EEF4FC] text-[#081F3D] group-hover:bg-[#1764B0]/15 group-hover:text-[#1764B0]"
+                    }`}
                   >
                     {option.isUnsure ? (
                       <HelpCircle className="h-3.5 w-3.5" />
@@ -168,20 +185,22 @@ export function QuizScreen({
                   </span>
 
                   <div className="min-w-0 flex-1 space-y-0.5">
-                    <p className="text-sm font-extrabold leading-snug text-[#0B1F3A]">
+                    <p className="text-sm font-semibold leading-snug text-[#081F3D]">
                       {option.label}
                     </p>
-                    <p className="text-xs leading-snug font-medium text-[#334155]">
+                    <p className="text-xs leading-snug text-[#475569]">
                       {option.detail}
                     </p>
                   </div>
 
-                  <span className="mt-1 shrink-0">
-                    {isSelected ? (
-                      <CheckCircle2 className="h-5 w-5 text-[#0056A3]" />
-                    ) : (
-                      <span className="block h-5 w-5 rounded-full border-2 border-[#0B1F3A]/40 bg-white transition-colors duration-150 group-hover:border-[#0B1F3A]" />
-                    )}
+                  <span
+                    className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-all duration-150 ${
+                      isSelected
+                        ? "scale-100 border-[#1764B0] bg-[#1764B0] text-white"
+                        : "border-[#CBD5E1] bg-white text-transparent group-hover:border-[#1764B0]/60"
+                    }`}
+                  >
+                    <Check className="h-3 w-3 stroke-[3]" />
                   </span>
                 </button>
               );
@@ -189,12 +208,12 @@ export function QuizScreen({
           </div>
 
           {/* Navigation buttons */}
-          <div className="mt-4 flex items-center justify-between gap-3 border-t-2 border-[#0B1F3A] pt-3.5">
+          <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#DCE5F2] pt-3.5">
             <button
               type="button"
               onClick={onBack}
               disabled={currentIndex === 0}
-              className="neo-btn inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-extrabold text-[#0B1F3A] hover:bg-[#F4C95D] disabled:cursor-not-allowed disabled:bg-[#F1F5F9] disabled:text-[#94A3B8] disabled:opacity-70 disabled:shadow-none"
+              className="interactive-control inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DCE5F2] bg-white px-4 py-2.5 text-sm font-semibold text-[#081F3D] hover:border-[#1764B0]/50 hover:bg-[#F5F8FC] hover:text-[#1764B0] disabled:cursor-not-allowed disabled:bg-[#F8FAFC] disabled:text-[#94A3B8] disabled:opacity-60"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Quay lại</span>
@@ -204,7 +223,7 @@ export function QuizScreen({
               type="button"
               onClick={onNext}
               disabled={!selectedOptionId}
-              className="neo-btn inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#0056A3] px-5 py-2.5 text-sm font-extrabold text-white hover:bg-[#0B1F3A] disabled:cursor-not-allowed disabled:bg-[#CBD5E1] disabled:text-[#64748B] disabled:shadow-none"
+              className="interactive-control inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1764B0] px-6 py-2.5 text-sm font-bold text-white shadow-xs hover:bg-[#081F3D] disabled:cursor-not-allowed disabled:bg-[#CBD5E1] disabled:text-[#64748B] disabled:shadow-none"
             >
               <span>{isLast ? "Xem kết quả" : "Câu tiếp theo"}</span>
               <ArrowRight className="h-4 w-4" />

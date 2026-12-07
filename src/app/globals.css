@@ -5,71 +5,143 @@
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-.blueprint-bg {
-  background-color: #fffbf2;
-  background-image:
-    linear-gradient(to right, rgba(11, 31, 58, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 31, 58, 0.045) 1px, transparent 1px);
-  background-size: 28px 28px;
+:root {
+  --uet-navy: #081f3d;
+  --uet-blue: #1764b0;
+  --uet-gold: #d4b478;
+  --uet-surface: #f5f8fc;
+  --uet-paper: #faf7f0;
+  --uet-border: #dce5f2;
+}
+
+.editorial-bg {
+  background-color: var(--uet-surface);
+  background-image: radial-gradient(rgba(8, 31, 61, 0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 .passport-paper {
-  background-color: #fffdf7;
-  background-image: radial-gradient(rgba(11, 31, 58, 0.075) 0.75px, transparent 0.75px);
-  background-size: 16px 16px;
+  background-color: var(--uet-paper);
+  background-image:
+    linear-gradient(to right, rgba(212, 180, 120, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 180, 120, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-.neo-card {
-  border: 2px solid #0b1f3a;
-  box-shadow: 5px 5px 0px #0b1f3a;
+.passport-leather {
+  background-color: var(--uet-navy);
+  background-image: radial-gradient(rgba(212, 180, 120, 0.14) 0.75px, transparent 0.75px);
+  background-size: 12px 12px;
 }
 
-.neo-btn {
-  border: 2px solid #0b1f3a;
-  box-shadow: 3px 3px 0px #0b1f3a;
-  transition:
-    transform 170ms ease,
-    box-shadow 170ms ease,
-    background-color 170ms ease,
-    color 170ms ease,
-    border-color 170ms ease;
+.editorial-card {
+  border: 1px solid var(--uet-border);
+  box-shadow: 0 14px 34px -18px rgba(8, 31, 61, 0.14);
 }
 
-.neo-btn:hover:not(:disabled) {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px #0b1f3a;
+.passport-tilt-wrap {
+  perspective: 1100px;
 }
 
-.neo-btn:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px #0b1f3a;
+.passport-tilt-card {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+  transform-style: preserve-3d;
 }
 
-.neo-btn:focus-visible {
-  outline: 2px solid #0056a3;
-  outline-offset: 2px;
+@media (hover: hover) {
+  .passport-tilt-wrap:hover .passport-tilt-card {
+    transform: rotateY(-5deg) rotateX(3deg) translateY(-4px);
+  }
 }
 
-@keyframes passport-enter {
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+@keyframes slide-forward {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateX(14px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
   }
 }
 
-.animate-passport-enter {
-  animation: passport-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes slide-backward {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes passport-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-slide-forward {
+  animation: slide-forward 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-backward {
+  animation: slide-backward 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-passport-reveal {
+  animation: passport-reveal 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.interactive-control {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 160ms ease,
+    box-shadow 180ms ease;
+}
+
+.interactive-control:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.interactive-control:focus-visible {
+  outline: 2px solid var(--uet-blue);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-passport-enter {
+  .animate-float-gentle,
+  .animate-slide-forward,
+  .animate-slide-backward,
+  .animate-passport-reveal {
     animation: none;
   }
-  .neo-btn {
-    transition: background-color 150ms ease, color 150ms ease;
+  .passport-tilt-card,
+  .interactive-control {
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+  .passport-tilt-wrap:hover .passport-tilt-card {
+    transform: none;
   }
 }

@@ -153,15 +153,6 @@
   }
 }
 
-@keyframes hero-dash-flow {
-  from {
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dashoffset: -48;
-  }
-}
-
 @keyframes hero-grid-pulse {
   0%,
   100% {
@@ -172,61 +163,24 @@
   }
 }
 
-/* Periodic 7-color retro pixel wave returning calmly to brand color */
-@keyframes rainbow-pixel-wave {
+/* Periodic 7-color retro pixel wave (compositor-only opacity + transform) */
+@keyframes rainbow-pixel-glow {
   0%,
-  3% {
-    color: var(--brand-ink, #0b1f3a);
-    text-shadow: none;
-    transform: translate3d(0, 0, 0);
-  }
-  7% {
-    color: #d62828;
-    text-shadow: 1.5px 1.5px 0px rgba(11, 31, 58, 0.22);
-    transform: translate3d(0, -1.5px, 0);
-  }
-  11% {
-    color: #e85d04;
-    text-shadow: 1.5px 1.5px 0px rgba(11, 31, 58, 0.22);
-    transform: translate3d(0, -2px, 0);
-  }
-  15% {
-    color: #b45309;
-    text-shadow: 1.5px 1.5px 0px rgba(11, 31, 58, 0.22);
-    transform: translate3d(0, -1.5px, 0);
-  }
-  19% {
-    color: #15803d;
-    text-shadow: 1.5px 1.5px 0px rgba(11, 31, 58, 0.22);
-    transform: translate3d(0, -1px, 0);
-  }
-  23% {
-    color: #0284c7;
-    text-shadow: 1.5px 1.5px 0px rgba(11, 31, 58, 0.22);
-    transform: translate3d(0, -1.5px, 0);
-  }
-  27% {
-    color: #4338ca;
-    text-shadow: 1.5px 1.5px 0px rgba(11, 31, 58, 0.22);
-    transform: translate3d(0, -1px, 0);
-  }
-  31% {
-    color: #9333ea;
-    text-shadow: 1.5px 1.5px 0px rgba(11, 31, 58, 0.2);
-    transform: translate3d(0, 0, 0);
-  }
-  38%,
+  4%,
+  36%,
   100% {
-    color: var(--brand-ink, #0b1f3a);
-    text-shadow: none;
-    transform: translate3d(0, 0, 0);
+    opacity: 0;
+    transform: scale3d(1, 1, 1);
+  }
+  12%,
+  24% {
+    opacity: 1;
+    transform: scale3d(1.04, 1.04, 1);
   }
 }
 
-.rainbow-pixel-char {
-  color: var(--brand-ink, #0b1f3a);
-  animation: rainbow-pixel-wave 6.6s linear calc(var(--char-i, 0) * 46ms) infinite;
-  will-change: transform;
+.rainbow-pixel-glow {
+  animation: rainbow-pixel-glow 6.6s ease-in-out calc(var(--char-i, 0) * 48ms) infinite;
 }
 
 .animate-hero-float-journey {
@@ -236,36 +190,30 @@
 
 .animate-hero-sticker {
   animation: hero-sticker-bob var(--sticker-dur, 4.4s) ease-in-out var(--sticker-delay, 0s) infinite;
-  will-change: transform;
 }
 
 .animate-hero-star {
   animation: hero-star-twinkle var(--star-dur, 4.4s) ease-in-out var(--star-delay, 0s) infinite;
-  will-change: transform, opacity;
 }
 
 .animate-quiz-star {
   animation: quiz-star-twinkle var(--star-dur, 5s) ease-in-out var(--star-delay, 0s) infinite;
-  will-change: transform, opacity;
 }
 
 .animate-hero-orb {
   animation: hero-orb-drift 7.5s ease-in-out infinite;
-  will-change: transform;
 }
 
 .animate-hero-orbit {
   animation: hero-orbit-spin 28s linear infinite;
-  will-change: transform;
 }
 
 .animate-hero-orbit-counter {
   animation: hero-orbit-counter 28s linear infinite;
-  will-change: transform;
 }
 
 .animate-hero-dash {
-  animation: hero-dash-flow 3.8s linear infinite;
+  opacity: 0.72;
 }
 
 .animate-hero-grid {
@@ -287,10 +235,12 @@
   .animate-hero-orb,
   .animate-hero-orbit,
   .animate-hero-orbit-counter,
-  .animate-hero-dash,
   .animate-hero-grid,
-  .rainbow-pixel-char {
+  .rainbow-pixel-glow {
     animation: none !important;
+  }
+  .rainbow-pixel-glow {
+    opacity: 0 !important;
   }
   .neo-btn {
     transition: background-color 150ms ease, color 150ms ease;

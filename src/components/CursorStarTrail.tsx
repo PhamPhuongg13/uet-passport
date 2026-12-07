@@ -121,7 +121,7 @@ export function CursorStarTrail({ subtle = false }: CursorStarTrailProps) {
           ref={(el) => {
             poolRef.current[i] = el;
           }}
-          className="absolute opacity-0 will-change-transform"
+          className="absolute opacity-0"
           style={{ left: "-40px", top: "-40px" }}
         >
           {i % 3 === 0 ? (

@@ -5,71 +5,110 @@
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-.blueprint-bg {
-  background-color: #fffbf2;
+.cinematic-stage {
+  background-color: #081f3d;
   background-image:
-    linear-gradient(to right, rgba(11, 31, 58, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 31, 58, 0.045) 1px, transparent 1px);
-  background-size: 28px 28px;
+    radial-gradient(circle at 75% 32%, rgba(23, 100, 176, 0.34), transparent 55%),
+    radial-gradient(circle at 22% 80%, rgba(212, 180, 120, 0.14), transparent 45%);
 }
 
-.passport-paper {
-  background-color: #fffdf7;
-  background-image: radial-gradient(rgba(11, 31, 58, 0.075) 0.75px, transparent 0.75px);
-  background-size: 16px 16px;
+.surface-light {
+  background-color: #f5f8fc;
 }
 
-.neo-card {
-  border: 2px solid #0b1f3a;
-  box-shadow: 5px 5px 0px #0b1f3a;
+.stage-card {
+  border: 1px solid #dce5f2;
+  box-shadow: 0 20px 44px -22px rgba(8, 31, 61, 0.18);
 }
 
-.neo-btn {
-  border: 2px solid #0b1f3a;
-  box-shadow: 3px 3px 0px #0b1f3a;
-  transition:
-    transform 170ms ease,
-    box-shadow 170ms ease,
-    background-color 170ms ease,
-    color 170ms ease,
-    border-color 170ms ease;
+@keyframes float-flight {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(0.5deg);
+  }
 }
 
-.neo-btn:hover:not(:disabled) {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px #0b1f3a;
+@keyframes stamp-settle {
+  0% {
+    opacity: 0;
+    transform: scale(1.24) rotate(-14deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.96) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
 }
 
-.neo-btn:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px #0b1f3a;
-}
-
-.neo-btn:focus-visible {
-  outline: 2px solid #0056a3;
-  outline-offset: 2px;
-}
-
-@keyframes passport-enter {
+@keyframes step-forward {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateX(18px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
   }
 }
 
-.animate-passport-enter {
-  animation: passport-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes step-backward {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-float-flight {
+  animation: float-flight 6.5s ease-in-out infinite;
+}
+
+.animate-stamp-settle {
+  animation: stamp-settle 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-step-forward {
+  animation: step-forward 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-step-backward {
+  animation: step-backward 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ui-action {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease;
+}
+
+.ui-action:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ui-action:focus-visible {
+  outline: 2px solid #1764b0;
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-passport-enter {
+  .animate-float-flight,
+  .animate-stamp-settle,
+  .animate-step-forward,
+  .animate-step-backward {
     animation: none;
   }
-  .neo-btn {
+  .ui-action {
     transition: background-color 150ms ease, color 150ms ease;
   }
 }

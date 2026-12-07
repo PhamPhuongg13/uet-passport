@@ -80,26 +80,63 @@
   animation: stamp-ink-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Preview A: Elegant Floating & Ambient Stars */
-@keyframes hero-float-gentle {
+/* Preview B: Interactive Journey multi-layer floating, orbit & flight path */
+@keyframes hero-float-journey {
   0%,
   100% {
     transform: translate3d(0, 0px, 0);
   }
   50% {
-    transform: translate3d(0, -7px, 0);
+    transform: translate3d(0, -8.5px, 0);
+  }
+}
+
+@keyframes hero-sticker-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 34px) rotate(var(--sticker-rot, -6deg));
+  }
+  50% {
+    transform: translate3d(0, -6px, 34px) rotate(calc(var(--sticker-rot, -6deg) + 2deg));
   }
 }
 
 @keyframes hero-star-twinkle {
   0%,
   100% {
-    opacity: 0.14;
-    transform: scale(0.86) rotate(0deg);
+    opacity: 0.16;
+    transform: scale(0.84) rotate(0deg);
   }
   50% {
-    opacity: 0.5;
-    transform: scale(1.06) rotate(12deg);
+    opacity: 0.54;
+    transform: scale(1.08) rotate(14deg);
+  }
+}
+
+@keyframes hero-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-orbit-counter {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes hero-dash-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -48;
   }
 }
 
@@ -109,22 +146,41 @@
     opacity: 0;
   }
   45% {
-    opacity: 0.085;
+    opacity: 0.095;
   }
 }
 
-.animate-hero-float {
-  animation: hero-float-gentle 5.2s ease-in-out infinite;
+.animate-hero-float-journey {
+  animation: hero-float-journey 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hero-sticker {
+  animation: hero-sticker-bob var(--sticker-dur, 4.4s) ease-in-out var(--sticker-delay, 0s) infinite;
   will-change: transform;
 }
 
 .animate-hero-star {
-  animation: hero-star-twinkle var(--star-dur, 4.6s) ease-in-out var(--star-delay, 0s) infinite;
+  animation: hero-star-twinkle var(--star-dur, 4.4s) ease-in-out var(--star-delay, 0s) infinite;
   will-change: transform, opacity;
 }
 
+.animate-hero-orbit {
+  animation: hero-orbit-spin 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-hero-orbit-counter {
+  animation: hero-orbit-counter 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-hero-dash {
+  animation: hero-dash-flow 3.8s linear infinite;
+}
+
 .animate-hero-grid {
-  animation: hero-grid-pulse 6.4s ease-in-out var(--grid-delay, 0s) infinite;
+  animation: hero-grid-pulse 6s ease-in-out var(--grid-delay, 0s) infinite;
 }
 
 .hero-ambient-paused,
@@ -135,8 +191,12 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-passport-enter,
   .animate-stamp-ink,
-  .animate-hero-float,
+  .animate-hero-float-journey,
+  .animate-hero-sticker,
   .animate-hero-star,
+  .animate-hero-orbit,
+  .animate-hero-orbit-counter,
+  .animate-hero-dash,
   .animate-hero-grid {
     animation: none !important;
   }

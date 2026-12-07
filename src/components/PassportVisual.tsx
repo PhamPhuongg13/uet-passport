@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
-import { Compass, Globe, MapPin, Plane } from "lucide-react";
+import { Compass, Globe, MapPin, Plane, Ticket } from "lucide-react";
 import type { InterestCluster } from "@/types/quiz";
 
 export function PassportStampSeal({
@@ -152,7 +152,6 @@ export function PassportStamp({
 
 export function PassportBookletVisual({ paused = false }: { paused?: boolean }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const coverRef = useRef<HTMLDivElement | null>(null);
   const glareRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -163,10 +162,11 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
     const coarsePointer = window.matchMedia("(pointer: coarse)");
     if (reducedMotion.matches || coarsePointer.matches) return;
 
-    const MAX_TILT = 5.5;
+    const MAX_TILT = 6;
     let currentRx = 0;
     let currentRy = 0;
     let currentScale = 1;
+    let currentOpen = 0;
     let currentGlare = 0;
     let currentGx = 50;
     let currentGy = 35;
@@ -174,6 +174,7 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
     let targetRx = 0;
     let targetRy = 0;
     let targetScale = 1;
+    let targetOpen = 0;
     let targetGlare = 0;
     let targetGx = 50;
     let targetGy = 35;
@@ -185,11 +186,12 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
       el.style.setProperty("--rx", `${currentRx.toFixed(2)}deg`);
       el.style.setProperty("--ry", `${currentRy.toFixed(2)}deg`);
       el.style.setProperty("--sc", currentScale.toFixed(4));
-      el.style.setProperty("--sx", `${(currentRy * 0.85).toFixed(2)}px`);
-      el.style.setProperty("--sy", `${(currentRx * 0.85).toFixed(2)}px`);
+      el.style.setProperty("--open", currentOpen.toFixed(3));
+      el.style.setProperty("--sx", `${(currentRy * 0.95).toFixed(2)}px`);
+      el.style.setProperty("--sy", `${(currentRx * 0.95).toFixed(2)}px`);
 
       if (glareRef.current) {
-        glareRef.current.style.background = `radial-gradient(240px circle at ${currentGx.toFixed(1)}% ${currentGy.toFixed(1)}%, rgba(255, 255, 255, ${currentGlare.toFixed(3)}), transparent 68%)`;
+        glareRef.current.style.background = `radial-gradient(250px circle at ${currentGx.toFixed(1)}% ${currentGy.toFixed(1)}%, rgba(255, 255, 255, ${currentGlare.toFixed(3)}), transparent 68%)`;
       }
     }
 
@@ -198,6 +200,7 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
       currentRx += (targetRx - currentRx) * ease;
       currentRy += (targetRy - currentRy) * ease;
       currentScale += (targetScale - currentScale) * ease;
+      currentOpen += (targetOpen - currentOpen) * ease;
       currentGlare += (targetGlare - currentGlare) * ease;
       currentGx += (targetGx - currentGx) * ease;
       currentGy += (targetGy - currentGy) * ease;
@@ -207,6 +210,7 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
       const settled =
         Math.abs(targetRx - currentRx) < 0.02 &&
         Math.abs(targetRy - currentRy) < 0.02 &&
+        Math.abs(targetOpen - currentOpen) < 0.005 &&
         Math.abs(targetScale - currentScale) < 0.0005 &&
         Math.abs(targetGlare - currentGlare) < 0.002;
 
@@ -233,8 +237,9 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
 
       targetRy = (px - 0.5) * 2 * MAX_TILT;
       targetRx = (0.5 - py) * 2 * MAX_TILT;
-      targetScale = 1.022;
-      targetGlare = 0.16;
+      targetScale = 1.028;
+      targetOpen = 1;
+      targetGlare = 0.18;
       targetGx = px * 100;
       targetGy = py * 100;
       ensureTick();
@@ -244,6 +249,7 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
       targetRx = 0;
       targetRy = 0;
       targetScale = 1;
+      targetOpen = 0;
       targetGlare = 0;
       targetGx = 50;
       targetGy = 35;
@@ -262,24 +268,26 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
 
   return (
     <div
-      className={`animate-hero-float mx-auto w-full max-w-[400px] ${
+      className={`animate-hero-float-journey mx-auto w-full max-w-[400px] ${
         paused ? "hero-ambient-paused" : ""
       }`}
     >
       <div
         ref={containerRef}
-        className="relative pt-9 pr-5 pb-4"
+        className="relative pt-11 pr-5 pb-6"
         style={
           {
-            perspective: "920px",
+            perspective: "900px",
             "--rx": "0deg",
             "--ry": "0deg",
             "--sc": "1",
+            "--open": "0",
             "--sx": "0px",
             "--sy": "0px",
           } as React.CSSProperties
         }
       >
+        {/* 3D Layered Passport Stack */}
         <div
           className="relative"
           style={{
@@ -289,10 +297,50 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
             willChange: "transform",
           }}
         >
-          {/* Inner Visa / Map Page peeking out */}
+          {/* Floating Satellite Sticker #1 (Top-left boarding pass mini-tag) */}
+          <div
+            aria-hidden="true"
+            className="animate-hero-sticker pointer-events-none absolute -top-5 -left-1 z-20 hidden rounded-xl border-2 border-[#0B1F3A] bg-[#FFFDF7] px-2.5 py-1.5 shadow-[3px_3px_0px_#0B1F3A] sm:flex sm:items-center sm:gap-1.5"
+            style={
+              {
+                "--sticker-rot": "-8deg",
+                "--sticker-dur": "4.2s",
+                "--sticker-delay": "0.2s",
+              } as React.CSSProperties
+            }
+          >
+            <Ticket className="h-3.5 w-3.5 text-[#0056A3]" />
+            <span className="font-mono text-[10px] font-extrabold text-[#0B1F3A]">
+              BOARDING • QHI
+            </span>
+          </div>
+
+          {/* Floating Satellite Sticker #2 (Bottom-right embossed stamp tag) */}
+          <div
+            aria-hidden="true"
+            className="animate-hero-sticker pointer-events-none absolute right-0 -bottom-4 z-20 flex items-center gap-1.5 rounded-xl border-2 border-[#0B1F3A] bg-[#F4C95D] px-2.5 py-1.5 shadow-[3px_3px_0px_#0B1F3A]"
+            style={
+              {
+                "--sticker-rot": "6deg",
+                "--sticker-dur": "5.0s",
+                "--sticker-delay": "1.1s",
+              } as React.CSSProperties
+            }
+          >
+            <Plane className="h-3.5 w-3.5 text-[#0B1F3A]" />
+            <span className="font-mono text-[10px] font-extrabold text-[#0B1F3A]">
+              UET • 2026
+            </span>
+          </div>
+
+          {/* Rear Layer: Inner Visa / Map Page peeking open smoothly on hover */}
           <div
             aria-hidden="true"
             className="absolute -top-9 right-0 bottom-2 left-5 overflow-hidden rounded-2xl border-2 border-[#0B1F3A] bg-[#FFFDF7] shadow-[5px_5px_0px_#0B1F3A]"
+            style={{
+              transform:
+                "translateZ(-14px) translateX(calc(var(--open) * 10px)) translateY(calc(var(--open) * -4px)) rotate(calc(var(--open) * 2.5deg))",
+            }}
           >
             <div
               className="h-full w-full opacity-35"
@@ -317,16 +365,18 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
             </div>
           </div>
 
-          {/* Main Navy Passport Cover with dynamic shadow & specular reflection */}
+          {/* Middle Layer: Navy Passport Cover */}
           <div
-            ref={coverRef}
             className="relative mr-5 overflow-hidden rounded-2xl border-2 border-[#0B1F3A] bg-[#0B1F3A] p-5 text-white sm:p-6"
             style={{
+              transform:
+                "translateZ(6px) translateX(calc(var(--open) * -3px)) rotateY(calc(var(--open) * -4deg))",
+              transformStyle: "preserve-3d",
               boxShadow:
-                "calc(6px - var(--sx)) calc(6px + var(--sy)) 0px #F4C95D, 0 18px 34px -14px rgba(11, 31, 58, 0.36)",
+                "calc(6px - var(--sx)) calc(6px + var(--sy)) 0px #F4C95D, 0 22px 38px -14px rgba(11, 31, 58, 0.4)",
             }}
           >
-            {/* Subtle specular light reflection on cursor hover */}
+            {/* Specular light reflection */}
             <div
               ref={glareRef}
               aria-hidden="true"
@@ -335,11 +385,11 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
 
             <div className="pointer-events-none absolute inset-2.5 rounded-xl border border-[#F4C95D]/45" />
 
-            {/* Subtle world map / flight-route SVG background */}
+            {/* Subtle world map / animated flight-route SVG inside cover */}
             <svg
               aria-hidden="true"
               viewBox="0 0 320 120"
-              className="pointer-events-none absolute top-14 right-2 left-2 w-[calc(100%-1rem)] opacity-15"
+              className="pointer-events-none absolute top-14 right-2 left-2 w-[calc(100%-1rem)] opacity-20"
               fill="none"
             >
               <path
@@ -347,13 +397,17 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
                 stroke="#F4C95D"
                 strokeWidth="2"
                 strokeDasharray="5 5"
+                className="animate-hero-dash"
               />
               <circle cx="15" cy="88" r="4" fill="#F4C95D" />
               <circle cx="175" cy="62" r="3.5" fill="#CBE7FF" />
               <circle cx="305" cy="26" r="4" fill="#F4C95D" />
             </svg>
 
-            <div className="relative space-y-4">
+            <div
+              className="relative space-y-4"
+              style={{ transformStyle: "preserve-3d" }}
+            >
               <div className="flex items-center justify-between font-mono text-[10px] font-extrabold tracking-widest text-[#F4C95D] uppercase">
                 <span className="inline-flex items-center gap-1.5">
                   <Globe className="h-3.5 w-3.5" />
@@ -376,9 +430,12 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
                 </p>
               </div>
 
-              {/* Globe + Airplane + Stamp Crest */}
-              <div className="flex items-center justify-center gap-3 py-1">
-                <div className="relative flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#F4C95D] bg-[#13335B]">
+              {/* Elevated 3D Emblem Layer (translateZ pop-out on tilt) */}
+              <div
+                className="flex items-center justify-center gap-3 py-1"
+                style={{ transform: "translateZ(24px)" }}
+              >
+                <div className="relative flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#F4C95D] bg-[#13335B] shadow-md">
                   <Globe className="h-12 w-12 text-[#F4C95D]/90" strokeWidth={1.5} />
                   <div className="absolute -top-1.5 -right-1.5 flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#0B1F3A] bg-[#CBE7FF] text-[#0B1F3A]">
                     <Plane className="h-3.5 w-3.5" />
@@ -388,7 +445,7 @@ export function PassportBookletVisual({ paused = false }: { paused?: boolean }) 
                   </span>
                 </div>
 
-                <div className="-rotate-6 rounded-xl border-2 border-dashed border-[#CBE7FF]/80 bg-[#13335B]/90 px-2.5 py-2 text-center">
+                <div className="-rotate-6 rounded-xl border-2 border-dashed border-[#CBE7FF]/80 bg-[#13335B]/90 px-2.5 py-2 text-center shadow-sm">
                   <Compass className="mx-auto h-4 w-4 text-[#CBE7FF]" />
                   <p className="mt-0.5 font-mono text-[9px] font-extrabold text-[#CBE7FF]">
                     TRẠM 01

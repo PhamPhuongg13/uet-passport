@@ -21,7 +21,7 @@ export function LandingScreen({
   const [inView, setInView] = useState(true);
   const [tabHidden, setTabHidden] = useState(false);
 
-  // Pause hero animations when scrolled off-screen or browser tab is hidden
+  // Pause hero animations when off-screen or browser tab hidden
   useEffect(() => {
     const el = sectionRef.current;
     if (!el || typeof window === "undefined") return;
@@ -48,10 +48,68 @@ export function LandingScreen({
 
   const motionPaused = !inView || tabHidden;
 
+  // Desktop subtle multi-layer parallax across Hero
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof window === "undefined") return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const coarsePointer = window.matchMedia("(pointer: coarse)");
+    if (reducedMotion.matches || coarsePointer.matches) return;
+
+    let currentX = 0;
+    let currentY = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let rafId = 0;
+
+    function tick() {
+      if (!el) return;
+      currentX += (targetX - currentX) * 0.1;
+      currentY += (targetY - currentY) * 0.1;
+      el.style.setProperty("--px", currentX.toFixed(3));
+      el.style.setProperty("--py", currentY.toFixed(3));
+
+      if (
+        Math.abs(targetX - currentX) > 0.004 ||
+        Math.abs(targetY - currentY) > 0.004
+      ) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    }
+
+    function onMove(e: PointerEvent) {
+      if (!el || motionPaused) return;
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
+    }
+
+    function onLeave() {
+      targetX = 0;
+      targetY = 0;
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
+    }
+
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+
+    return () => {
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [motionPaused]);
+
   return (
     <section
       ref={sectionRef}
       className="blueprint-bg relative overflow-hidden border-b-2 border-[#0B1F3A]"
+      style={{ "--px": 0, "--py": 0 } as React.CSSProperties}
     >
       <HeroMotionBackdrop paused={motionPaused} />
 

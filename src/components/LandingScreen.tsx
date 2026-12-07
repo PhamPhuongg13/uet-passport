@@ -1,0 +1,99 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowRight, Compass } from "lucide-react";
+import { PassportBookletVisual } from "@/components/PassportVisual";
+
+interface LandingScreenProps {
+  onStart: () => void;
+  hasInProgress?: boolean;
+  onResume?: () => void;
+}
+
+export function LandingScreen({
+  onStart,
+  hasInProgress,
+  onResume,
+}: LandingScreenProps) {
+  return (
+    <section className="blueprint-bg border-b-2 border-[#0B1F3A]">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left column */}
+          <div className="min-w-0 space-y-6 lg:col-span-7">
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full border-2 border-[#0B1F3A] bg-[#F4C95D] px-4 py-1.5 shadow-[3px_3px_0px_#0B1F3A]">
+              <span className="font-mono text-xs font-extrabold tracking-wider text-[#0B1F3A] uppercase">
+                TRẠM 01 | UET PLAY • UET PASSPORT
+              </span>
+            </div>
+
+            <div className="space-y-4">
+              <h1 className="text-[26px] leading-[1.38] font-extrabold text-[#0B1F3A] sm:text-4xl sm:leading-[1.3] lg:text-[44px]">
+                <span className="block">BẠN SẼ MỞ KHÓA</span>
+                <span className="mt-2 inline-block max-w-full rounded-xl border-2 border-[#0B1F3A] bg-[#CBE7FF] px-3.5 py-2 leading-[1.3] text-[#0056A3] shadow-[4px_4px_0px_#0B1F3A] sm:px-4 sm:py-2">
+                  NGÀNH HỌC NÀO?
+                </span>
+              </h1>
+              <p className="max-w-xl text-base leading-relaxed font-medium text-[#1E293B] sm:text-lg">
+                Bạn đam mê công nghệ nhưng chưa biết nên chọn ngành nào? Cùng{" "}
+                <strong className="font-extrabold text-[#0B1F3A]">
+                  UET Passport
+                </strong>{" "}
+                khám phá sở thích của bản thân và tìm hiểu{" "}
+                <strong className="font-extrabold text-[#0056A3]">
+                  20 ngành học tại UET
+                </strong>
+                !
+              </p>
+            </div>
+
+            {/* Concise meta line */}
+            <p className="inline-block rounded-xl border-2 border-[#0B1F3A] bg-white px-4 py-2 text-xs font-extrabold text-[#0B1F3A] shadow-[3px_3px_0px_#0B1F3A] sm:text-sm">
+              10 câu hỏi • Khoảng 3 phút • 20 ngành học
+            </p>
+
+            {/* Primary CTAs */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={onStart}
+                className="neo-btn inline-flex cursor-pointer items-center gap-2.5 rounded-xl bg-[#0056A3] px-6 py-3.5 text-sm font-extrabold text-white hover:bg-[#0B1F3A] sm:text-base"
+              >
+                <span>Bắt đầu hành trình</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+
+              {hasInProgress && onResume && (
+                <button
+                  type="button"
+                  onClick={onResume}
+                  className="neo-btn inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#F4C95D] px-5 py-3.5 text-sm font-extrabold text-[#0B1F3A] hover:bg-[#E7B740]"
+                >
+                  <span>Tiếp tục lượt đang làm</span>
+                </button>
+              )}
+
+              <Link
+                href="/explore"
+                className="neo-btn inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-extrabold text-[#0B1F3A] hover:bg-[#F4C95D]"
+              >
+                <Compass className="h-4 w-4 text-[#0056A3]" />
+                <span>Khám phá 20 ngành học</span>
+              </Link>
+            </div>
+
+            <p className="max-w-xl text-xs leading-relaxed font-medium text-[#475569]">
+              Lưu ý: Kết quả trắc nghiệm mang tính gợi ý khám phá sở thích,
+              không thay thế tư vấn tuyển sinh hoặc hướng nghiệp chuyên nghiệp.
+            </p>
+          </div>
+
+          {/* Right column: Passport visual */}
+          <div className="min-w-0 lg:col-span-5">
+            <PassportBookletVisual />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
